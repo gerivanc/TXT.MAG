@@ -159,7 +159,7 @@ TXT.MAG/
 ├── .github/                    # CI (Python 3.10–3.15, Node, dogfood) · Dependabot
 ├── .pre-commit-hooks.yaml
 ├── pyproject.toml · package.json
-├── CHANGELOG.md · SECURITY.md · LICENSE.md
+├── CHANGELOG.md · RELEASE.md · SECURITY.md · LICENSE.md
 └── README.md                   # Você está aqui
 ```
 

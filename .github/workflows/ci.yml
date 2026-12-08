@@ -72,4 +72,4 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install .
       - name: Nenhum invisível/bidi/homóglifo no código
-        run: txt-mag scan -r --quiet src docs tests scripts .github README.md CHANGELOG.md SECURITY.md
+        run: txt-mag scan -r --quiet src docs tests scripts .github README.md CHANGELOG.md RELEASE.md SECURITY.md
