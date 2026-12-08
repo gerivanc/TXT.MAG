@@ -332,6 +332,46 @@ document.querySelectorAll('[data-send]').forEach((b) => b.addEventListener('clic
   if (v) { goTo('t-scan', 'scanIn', v); runScan(); }
 }));
 
+/* ------------------------------------------------- limpar / colar por aba */
+const DEFAULT_VERIFY = () => { const o = $('verOut'); o.textContent = ''; o.append(li('', 'Pronto', 'Cole um texto e clique em verificar.')); $('verBadge').textContent = '—'; };
+const CLEAR = {
+  scan: () => { $('scanIn').value = ''; runScan(); return 'scanIn'; },
+  embed: () => {
+    for (const id of ['embIn', 'embMsg', 'embPass', 'embOut']) $(id).value = '';
+    $('embInfo').textContent = '';
+    $('embMeter').style.width = '0';
+    $('embPass').dispatchEvent(new Event('input'));
+    return 'embIn';
+  },
+  verify: () => { $('verIn').value = ''; $('verPass').value = ''; DEFAULT_VERIFY(); return 'verIn'; },
+  clean: () => { $('clnIn').value = ''; $('clnOut').value = ''; $('clnInfo').textContent = ''; return 'clnIn'; },
+};
+document.querySelectorAll('[data-clear]').forEach((b) => b.addEventListener('click', () => {
+  const focusId = CLEAR[b.dataset.clear]();
+  $(focusId).focus();
+  toast('Campos limpos. Senhas e resultados desta aba também foram apagados.');
+}));
+
+// Colar: só onde a API existe (Chromium, Safari, Firefox ≥ 125); o navegador pede permissão.
+if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+  document.querySelectorAll('[data-paste]').forEach((b) => {
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      try {
+        const t = await navigator.clipboard.readText();
+        if (!t) { toast('A área de transferência está vazia.'); return; }
+        const ta = $(b.dataset.paste);
+        ta.value = t;
+        ta.dispatchEvent(new Event('input'));
+        ta.focus();
+        toast('Texto colado, com os caracteres invisíveis preservados.');
+      } catch {
+        toast('O navegador não liberou a área de transferência. Use Ctrl+V ou pressione e segure.');
+      }
+    });
+  });
+}
+
 /* ------------------------------------------------------- PWA / offline */
 const net = $('net');
 const setNet = () => { net.textContent = navigator.onLine ? '● ONLINE' : '● OFFLINE · OK'; net.classList.toggle('off', !navigator.onLine); };

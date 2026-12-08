@@ -1,6 +1,6 @@
 /* TXT.MAG · Service Worker — cache do app shell para uso 100% offline.
    Não intercepta nada de outras origens e não guarda dados do usuário. */
-const VERSION = 'txtmag-v1.0.1';
+const VERSION = 'txtmag-v1.0.2';
 const SHELL = [
   './',
   'index.html',

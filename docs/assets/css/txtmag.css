@@ -163,6 +163,15 @@ code, kbd, pre, .mono { font-family: var(--f-mono); }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
 @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
 
+/* rótulo + ações rápidas (Colar / Limpar) */
+.fld-row { display: flex; align-items: flex-end; justify-content: space-between; gap: .6rem; margin-bottom: .4rem; }
+.fld-row label.fld { margin: 0; }
+.fld-act { display: flex; gap: .35rem; flex-shrink: 0; }
+.mini { font: 700 .66rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--c); background: transparent; border: 1px solid var(--line-soft); padding: .35rem .6rem; min-height: 32px; cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px)); }
+.mini:hover, .mini:focus-visible { border-color: var(--c); background: rgba(62, 230, 255, .1); color: var(--c2); }
+.mini[data-clear]:hover { border-color: var(--bad); color: var(--bad); background: rgba(255, 77, 109, .08); }
+.mini[hidden] { display: none; }
 label.fld { display: block; font: .7rem var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin: 0 0 .4rem; }
 textarea, input[type="text"], input[type="password"], select {
   width: 100%; font: .95rem/1.55 var(--f-mono); color: var(--text); background: var(--panel2); border: 1px solid var(--line-soft); padding: .8rem .9rem; border-radius: 0; }

@@ -10,6 +10,13 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - Publicação no PyPI (`pip install txt-mag`).
 - Transferência air-gapped por QR Code.
 
+## [1.0.2] - 2026-12-08
+
+### Adicionado
+- **Laboratório HUD:** botões **✕ Limpar** e **📋 Colar** ao lado do campo principal de cada aba (Raio-X, Assinar, Verificar, Sanear).
+  - *Limpar* apaga o texto e também zera senhas, resultados e telemetria daquela aba, para nada sensível ficar na tela.
+  - *Colar* substitui o conteúdo pelo da área de transferência, preservando os caracteres invisíveis, e já dispara o Raio-X. O botão só aparece onde o navegador oferece a API, e o navegador pede permissão.
+
 ## [1.0.1] - 2026-12-08
 
 ### Corrigido
@@ -49,6 +56,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - O `CNAME` estava inválido (tinha uma `/` no final).
 - Saída do terminal com controles escapados (anti terminal-injection).
 
-[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.1...HEAD
+[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/gerivanc/TXT.MAG/releases/tag/v1.0.0
