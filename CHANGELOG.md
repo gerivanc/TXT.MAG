@@ -20,7 +20,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 ### Alterado
 - Requisito mínimo do pacote: `requires-python >= 3.10` (antes `>= 3.8`), alinhado ao que o CI de fato testa. Selo do README: "Python 3.10+".
 - Ações do GitHub atualizadas pelo Dependabot (PRs #1 a #3, mesclados): `actions/checkout` 4 → 7, `actions/setup-python` 5 → 7, `actions/setup-node` 4 → 7.
-- Links de comparação deste changelog passam a apontar para os commits de cada versão (o repositório ainda não tem tags de release).
+- Tags e [Releases](https://github.com/gerivanc/TXT.MAG/releases) `v1.0.0` a `v1.0.4` publicadas no GitHub; os links de comparação deste changelog usam as tags.
 
 ## [1.0.3] - 2026-12-08
 
@@ -77,9 +77,9 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - O `CNAME` estava inválido (tinha uma `/` no final).
 - Saída do terminal com controles escapados (anti terminal-injection).
 
-[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/8f62170...HEAD
-[1.0.4]: https://github.com/gerivanc/TXT.MAG/compare/4f143dd...8f62170
-[1.0.3]: https://github.com/gerivanc/TXT.MAG/compare/37b0079...4f143dd
-[1.0.2]: https://github.com/gerivanc/TXT.MAG/compare/3b0379c...37b0079
-[1.0.1]: https://github.com/gerivanc/TXT.MAG/compare/0c155b7...3b0379c
-[1.0.0]: https://github.com/gerivanc/TXT.MAG/commit/0c155b7
+[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.4...HEAD
+[1.0.4]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.3...v1.0.4
+[1.0.3]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.2...v1.0.3
+[1.0.2]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.1...v1.0.2
+[1.0.1]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/gerivanc/TXT.MAG/releases/tag/v1.0.0

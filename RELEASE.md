@@ -14,6 +14,7 @@
 | **CLI** | `pip install "txt-mag[crypto] @ git+https://github.com/gerivanc/TXT.MAG.git"` |
 | **Python** | 3.10 ou mais novo (CI: 3.10 · 3.12 · 3.13 · 3.14 · 3.15) |
 | **Formato** | `MAG1` (inalterado desde 1.0.0, então marcas antigas continuam válidas) |
+| **Releases** | [github.com/gerivanc/TXT.MAG/releases](https://github.com/gerivanc/TXT.MAG/releases) · tags `v1.0.0`–`v1.0.4` |
 | **CI** | [![CI](https://github.com/gerivanc/TXT.MAG/actions/workflows/ci.yml/badge.svg)](https://github.com/gerivanc/TXT.MAG/actions/workflows/ci.yml) |
 
 ### O que mudou
@@ -39,7 +40,7 @@
 | **1.0.1** | 08/12/2026 | Terminal responsivo no mobile, banner de instalação do PWA e capturas no manifest |
 | **1.0.0** | 07/12/2026 | Lançamento: formato MAG1, Raio-X de Unicode, CLI + Web PWA |
 
-Links de comparação entre versões: final do [`CHANGELOG.md`](CHANGELOG.md).
+Cada versão tem tag e página de [Release](https://github.com/gerivanc/TXT.MAG/releases). Os links de comparação ficam no final do [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -99,7 +100,7 @@ git push origin main
 3. Título `TXT.MAG vX.Y.Z` e, como descrição, o trecho da versão no `CHANGELOG.md`
 4. **Publish release**
 
-Com as tags criadas, os links do fim do `CHANGELOG.md` podem voltar ao formato `compare/vA...vB`.
+Depois, acrescente no fim do `CHANGELOG.md` a linha `[X.Y.Z]: https://github.com/gerivanc/TXT.MAG/compare/vA.B.C...vX.Y.Z` e atualize a linha `[Não lançado]` para `compare/vX.Y.Z...HEAD`.
 
 ### 7. Divulgação
 
