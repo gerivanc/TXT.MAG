@@ -1,6 +1,6 @@
 {
   "name": "txt-mag-web",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "TXT.MAG — testes do núcleo JavaScript (paridade com a CLI Python). Sem dependências.",
   "type": "module",

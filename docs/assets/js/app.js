@@ -339,15 +339,79 @@ addEventListener('online', setNet);
 addEventListener('offline', setNet);
 setNet();
 
-let deferred;
-addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; $('installBtn').hidden = false; });
-$('installBtn').addEventListener('click', async () => {
+/* Instalação: Chrome/Edge/Samsung (beforeinstallprompt) · iOS/iPadOS (Compartilhar →
+   Tela de Início) · demais navegadores móveis (menu → Instalar). O banner respeita
+   "Agora não" por 7 dias e nunca aparece quando o app já está instalado. */
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isMobile = matchMedia('(pointer: coarse)').matches || /android|mobile/i.test(navigator.userAgent);
+const SNOOZE_KEY = 'gm-install-snooze', SNOOZE_MS = 7 * 24 * 3600 * 1000;
+const snoozed = () => { try { return Date.now() - Number(localStorage.getItem(SNOOZE_KEY) || 0) < SNOOZE_MS; } catch { return false; } };
+const bar = $('installBar');
+let deferred = null;
+let fallbackT;
+
+function setBarText(mode) {
+  const p = $('installText'), go = $('installGo');
+  p.textContent = '';
+  if (mode === 'prompt') {
+    p.textContent = 'Use o Raio-X como app: abre em tela cheia e funciona offline, sem enviar nada a servidor algum.';
+    go.hidden = false; go.textContent = '⤓ Instalar'; $('installLater').textContent = 'Agora não';
+  } else if (mode === 'ios') {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('class', 'ios-share'); svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M12 3v12M7 8l5-5 5 5M5 12v8h14v-8');
+    svg.append(path);
+    p.append('No Safari, toque em ', el('b', '', 'Compartilhar '), svg, ' e depois em ', el('b', '', 'Adicionar à Tela de Início'), '.');
+    go.hidden = true; $('installLater').textContent = 'Entendi';
+  } else {
+    p.append('Abra o menu do navegador ', el('b', '', '⋮'), ' e toque em ', el('b', '', 'Instalar app'), ' ou ', el('b', '', 'Adicionar à tela inicial'), '.');
+    go.hidden = true; $('installLater').textContent = 'Entendi';
+  }
+}
+function showBar(mode, force = false) {
+  if (isStandalone() || (!force && snoozed())) return;
+  setBarText(mode);
+  bar.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('show')));
+}
+function hideBar(snooze) {
+  bar.classList.remove('show');
+  setTimeout(() => { bar.hidden = true; }, 400);
+  if (snooze) { try { localStorage.setItem(SNOOZE_KEY, String(Date.now())); } catch { /* modo privado */ } }
+}
+async function doInstall() {
   if (!deferred) return;
+  hideBar(false);
   deferred.prompt();
-  await deferred.userChoice;
+  const { outcome } = await deferred.userChoice;
   deferred = null;
   $('installBtn').hidden = true;
+  if (outcome !== 'accepted') { try { localStorage.setItem(SNOOZE_KEY, String(Date.now())); } catch { /* */ } }
+}
+
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferred = e;
+  clearTimeout(fallbackT);
+  $('installBtn').hidden = false;
+  if (isMobile) showBar('prompt');
 });
+addEventListener('appinstalled', () => { deferred = null; $('installBtn').hidden = true; hideBar(false); toast('TXT.MAG instalado. Procure o ícone [▪] na tela inicial.'); });
+$('installBtn').addEventListener('click', () => { if (deferred) doInstall(); else showBar(isIOS ? 'ios' : 'menu', true); });
+$('installGo').addEventListener('click', doInstall);
+$('installLater').addEventListener('click', () => hideBar(true));
+$('installClose').addEventListener('click', () => hideBar(true));
+
+// iOS nunca dispara beforeinstallprompt; outros navegadores móveis podem demorar
+// (o Chrome exige alguma interação) ou não suportar: mostra as instruções manuais.
+if (!isStandalone() && isMobile) {
+  if (isIOS) setTimeout(() => showBar('ios'), 2500);
+  else fallbackT = setTimeout(() => { if (!deferred) showBar('menu'); }, 6000);
+}
+if (isMobile && !isStandalone()) $('installBtn').hidden = false;
+
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => { /* sem SW: segue online */ });
 }

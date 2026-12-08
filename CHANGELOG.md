@@ -10,6 +10,21 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - Publicação no PyPI (`pip install txt-mag`).
 - Transferência air-gapped por QR Code.
 
+## [1.0.1] - 2026-12-08
+
+### Corrigido
+- **Mobile:** a seção "Terminal · CLI Python" cortava o texto à direita; em telas até 900px o terminal agora quebra linhas (`pre-wrap`) com fonte ajustada, e a saída do `scan` ficou mais compacta.
+- **Mobile:** barra superior compacta em telas até 520px (indicador ONLINE oculto) para o botão ⤓ APP sempre caber.
+
+### Adicionado
+- **Banner de instalação do PWA no celular**:
+  - Chrome/Edge/Samsung Internet: botão "Instalar" que abre o prompt nativo (`beforeinstallprompt`).
+  - iPhone/iPad (Safari): instruções "Compartilhar → Adicionar à Tela de Início", porque o iOS não tem prompt automático.
+  - Outros navegadores móveis, ou enquanto o Chrome ainda não liberou o prompt: instruções pelo menu ⋮.
+  - "Agora não" adia o banner por 7 dias, e ele nunca aparece com o app já instalado (`display-mode: standalone`).
+- Capturas de tela no `manifest.webmanifest` (`form_factor` narrow/wide) para a janela de instalação ampliada do Android.
+- `mobile-web-app-capable`; Service Worker com cache `txtmag-v1.0.1`, para os celulares receberem o CSS novo.
+
 ## [1.0.0] - 2026-12-07
 
 ### Adicionado
@@ -34,5 +49,6 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - O `CNAME` estava inválido (tinha uma `/` no final).
 - Saída do terminal com controles escapados (anti terminal-injection).
 
-[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.0...HEAD
+[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/gerivanc/TXT.MAG/releases/tag/v1.0.0

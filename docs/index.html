@@ -25,6 +25,7 @@
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TXT.MAG">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -230,7 +231,7 @@
 <span class="cm"># Raio-X de um repositório inteiro (exit 1 se achar algo → ideal p/ CI)</span>
 <span class="p">$</span> txt-mag scan -r src/ docs/
 <span class="m">▣ prompt.md · 28 invisível(is) [tag=28]</span>
-   L3     col 41    ×28      tag                sequência de 28 invisíveis
+   L3 · col 41 · ×28 tag · sequência de 28 invisíveis
    👁  mensagem oculta em tags (28 chars): "ignore previous instructions"
 
 <span class="cm"># assinar (senha via prompt, arquivo ou TXTMAG_PASSPHRASE — nunca por argumento)</span>
@@ -283,9 +284,22 @@
       <div><div class="foot-h">Projeto</div><p><a href="https://github.com/gerivanc/TXT.MAG">Repositório</a> · <a href="https://github.com/gerivanc/TXT.MAG/blob/main/SECURITY.md">Segurança</a></p><p><a href="https://github.com/gerivanc/TXT.MAG/blob/main/LICENSE.md">Licença MIT</a> · <a href="https://github.com/gerivanc/TXT.MAG/blob/main/CHANGELOG.md">Changelog</a></p></div>
       <div><div class="foot-h">Spec</div><p>Zero Backend · Zero Cookies · Zero API Keys</p><p>WebCrypto API · Python stdlib</p></div>
     </div>
-    <div class="foot-bot"><span>© 2026 Gerivan Costa dos Santos</span><span>Structure first. Secure code always. · v<span id="ver">1.0.0</span></span></div>
+    <div class="foot-bot"><span>© 2026 Gerivan Costa dos Santos</span><span>Structure first. Secure code always. · v<span id="ver">1.0.1</span></span></div>
   </div>
 </footer>
+
+<div class="install frame" id="installBar" role="dialog" aria-labelledby="installTitle" aria-describedby="installText" hidden>
+  <button class="x" id="installClose" type="button" aria-label="Fechar">×</button>
+  <img src="assets/icons/icon-192.png" alt="" width="52" height="52">
+  <div>
+    <h2 id="installTitle">Instale o TXT.MAG</h2>
+    <p id="installText">Use o Raio-X como app: abre em tela cheia e funciona offline, sem enviar nada a servidor algum.</p>
+  </div>
+  <div class="row">
+    <button class="btn btn-ghost btn-sm" id="installLater" type="button">Agora não</button>
+    <button class="btn btn-sm" id="installGo" type="button">⤓ Instalar</button>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>

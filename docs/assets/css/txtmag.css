@@ -80,6 +80,7 @@ code, kbd, pre, .mono { font-family: var(--f-mono); }
 .ibtn:hover { background: rgba(62, 230, 255, .1); color: var(--c2); }
 .ibtn[hidden] { display: none; }
 @media (max-width: 860px) { .tb-nav { display: none; } .tb-act { margin-left: auto; } }
+@media (max-width: 520px) { .tb-in { gap: .6rem; } .brand { font-size: .92rem; } .brand img { width: 30px; height: 30px; } .net { display: none; } .tb-act { gap: .35rem; } .ibtn { min-width: 38px; height: 38px; padding: 0 .55rem; } }
 
 /* ----------------------------------------------------------------- frames */
 .frame { position: relative; isolation: isolate; }
@@ -224,6 +225,12 @@ textarea[readonly] { border-style: dashed; }
 .term .ok { color: var(--ok); }
 .term .cm { color: var(--dim); }
 .term .m { color: var(--m); }
+/* telas estreitas: o terminal quebra linha em vez de cortar à direita */
+@media (max-width: 900px) {
+  .term { padding: 1.1rem 1rem 1.2rem; font-size: .8rem; line-height: 1.6; overflow-x: visible; }
+  .term pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+}
+@media (max-width: 420px) { .term { font-size: .74rem; } }
 
 .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
 .specs .frame { padding: 1.3rem 1.3rem 1.2rem; }
@@ -238,6 +245,23 @@ textarea[readonly] { border-style: dashed; }
 .toast.show { transform: translate(-50%, 0); visibility: visible; opacity: 1; }
 .net { font: .66rem var(--f-mono); letter-spacing: .12em; color: var(--ok); }
 .net.off { color: var(--warn); }
+
+/* ------------------------------------------------------- banner de instalação (PWA) */
+.install { position: fixed; z-index: 95; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translate(-50%, 140%); width: min(560px, calc(100% - 1.5rem));
+  display: grid; grid-template-columns: auto 1fr; gap: .9rem 1rem; align-items: center; padding: 1rem 1.1rem; visibility: hidden; opacity: 0; transition: transform .35s, opacity .35s, visibility .35s;
+  --cut: 16px; }
+.install.show { transform: translate(-50%, 0); visibility: visible; opacity: 1; }
+.install[hidden], .install .btn[hidden] { display: none; }
+.install::after { background: var(--panel2); }
+.install img { width: 52px; height: 52px; filter: drop-shadow(0 0 10px rgba(62, 230, 255, .55)); }
+.install h2 { margin: 0 0 .15rem; font: 900 .95rem var(--f-disp); letter-spacing: .05em; color: var(--text); }
+.install p { margin: 0; font-size: .88rem; line-height: 1.45; color: var(--mute); }
+.install p b { color: var(--c); }
+.install .row { grid-column: 1 / -1; justify-content: flex-end; gap: .5rem; }
+.install .x { position: absolute; top: .35rem; right: .45rem; width: 32px; height: 32px; border: 0; background: transparent; color: var(--dim); font-size: 1.2rem; cursor: pointer; }
+.install .x:hover { color: var(--c); }
+.ios-share { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -.15em; fill: none; stroke: var(--c); stroke-width: 2; }
+@media (display-mode: standalone) { .install, #installBtn { display: none !important; } }
 
 /* ---------------------------------------------------------------- footer */
 .foot { margin-top: 3rem; padding: 2.5rem 0 2rem; border-top: 1px solid var(--line-soft); color: var(--dim); font-size: .9rem; }
