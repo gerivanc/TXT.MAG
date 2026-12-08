@@ -5,16 +5,22 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 
 ## [Não lançado]
 
-### Corrigido
-- **CI quebrando em todo commit:** o job "CLI · Python 3.8" falhava porque o `ubuntu-latest` passou a ser o Ubuntu 26.04, que não tem Python 3.8 (fim de vida em out/2024). A matriz passou a ser 3.10, 3.12, 3.13, 3.14 e 3.15, só versões publicadas para esse runner.
-
-### Alterado
-- Requisito mínimo do pacote: `requires-python >= 3.10`, alinhado ao que o CI de fato testa.
-
 ### Planejado
 - Assinatura **Ed25519** (chave pública verificável por qualquer pessoa), com formato `MAG2`.
 - Publicação no PyPI (`pip install txt-mag`).
 - Transferência air-gapped por QR Code.
+
+## [1.0.4] - 2026-12-08
+
+### Corrigido
+- **CI falhando em todo commit (execuções #1 a #10).** O job "CLI · Python 3.8" quebrava no passo `actions/setup-python` com *"The version '3.8' with architecture 'x64' was not found for Ubuntu 26.04"*. O `ubuntu-latest` passou a ser o Ubuntu 26.04, que só tem Python 3.10 a 3.15 no [manifesto oficial](https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json); o 3.8 saiu de suporte em out/2024. Por isso o CI falhava em qualquer commit, inclusive de documentação, embora os demais jobs passassem.
+  - Matriz de testes: `3.8, 3.10, 3.12, 3.13` → **`3.10, 3.12, 3.13, 3.14, 3.15`**, com comentário no `ci.yml` apontando o manifesto para a próxima troca de runner.
+  - Verificado: **CI #11 (`0da51fa`) concluído com sucesso.** Os 5 jobs da matriz Python, a paridade JS ↔ Python e o Raio-X do próprio repositório passaram, assim como o `pages-build-deployment` #8.
+
+### Alterado
+- Requisito mínimo do pacote: `requires-python >= 3.10` (antes `>= 3.8`), alinhado ao que o CI de fato testa. Selo do README: "Python 3.10+".
+- Ações do GitHub atualizadas pelo Dependabot (PRs #1 a #3, mesclados): `actions/checkout` 4 → 7, `actions/setup-python` 5 → 7, `actions/setup-node` 4 → 7.
+- Tags de versão `v1.0.0` a `v1.0.4` criadas no repositório, para os links de comparação deste changelog funcionarem.
 
 ## [1.0.3] - 2026-12-08
 
@@ -71,7 +77,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - O `CNAME` estava inválido (tinha uma `/` no final).
 - Saída do terminal com controles escapados (anti terminal-injection).
 
-[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.3...HEAD
+[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.4...HEAD
+[1.0.4]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.0...v1.0.1
