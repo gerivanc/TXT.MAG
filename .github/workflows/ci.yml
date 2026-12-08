@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: CLI · Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Instalar (com extra crypto)
+        run: python -m pip install ".[dev]"
+      - name: Testes
+        run: python -m pytest -q
+      - name: Testes sem o extra crypto (núcleo só stdlib)
+        run: |
+          python -m pip uninstall -y cryptography
+          python -m pytest -q
+      - name: Smoke test da CLI
+        env:
+          TXTMAG_PASSPHRASE: ci-senha-123456
+        run: |
+          printf 'Documento de CI.\n' > a.txt
+          txt-mag embed -i a.txt -o b.txt -m "ci:${GITHUB_SHA::8}"
+          txt-mag verify -i b.txt
+          txt-mag sanitize -i b.txt -o c.txt
+          txt-mag scan c.txt
+
+  web:
+    name: Web · paridade JS ↔ Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+  dogfood:
+    name: Raio-X do próprio repositório
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install .
+      - name: Nenhum invisível/bidi/homóglifo no código
+        run: txt-mag scan -r --quiet src docs tests scripts .github README.md CHANGELOG.md SECURITY.md

@@ -1,0 +1,14 @@
+# Use em outros repositórios:
+#
+#   repos:
+#     - repo: https://github.com/gerivanc/TXT.MAG
+#       rev: v1.0.0
+#       hooks:
+#         - id: txt-mag-scan
+#
+- id: txt-mag-scan
+  name: TXT.MAG · Raio-X de Unicode (invisíveis, bidi, tags, homóglifos)
+  description: Bloqueia commits com caracteres invisíveis, Trojan Source, ASCII smuggling ou homóglifos.
+  entry: txt-mag scan --quiet
+  language: python
+  types: [text]

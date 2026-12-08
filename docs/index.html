@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-motion="on" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- CSP estrita: zero script/style inline, zero terceiros, zero rede além do próprio site -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000">
+<title>TXT.MAG — Texto puro. Autoria invisível. Zero ruído.</title>
+<meta name="description" content="TXT.MAG revela o que é invisível no texto: caracteres de largura zero, bidi (Trojan Source), Unicode Tags (prompt injection oculto) e homóglifos — e assina textos com marca invisível HMAC/AES-GCM. 100% no navegador, offline.">
+<meta name="author" content="Gerivan Costa dos Santos">
+<link rel="canonical" href="https://txt-mag.gerivan.me/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TXT.MAG · STRUCTURA">
+<meta property="og:url" content="https://txt-mag.gerivan.me/">
+<meta property="og:title" content="TXT.MAG — o Raio-X do texto invisível">
+<meta property="og:description" content="Duas frases idênticas. Uma esconde uma ordem para a IA. Cole, ative o Raio-X e veja.">
+<meta property="og:image" content="https://txt-mag.gerivan.me/assets/og-image.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://txt-mag.gerivan.me/assets/og-image.png">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TXT.MAG">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="fonts/orbitron-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/txtmag.css">
+<script src="assets/js/prefs.js"></script>
+<script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<header class="topbar">
+  <div class="wrap tb-in">
+    <a class="brand" href="#top" aria-label="TXT.MAG — início"><img src="assets/icons/favicon.svg" alt="" width="34" height="34"><span>TXT<em>.MAG</em></span></a>
+    <nav class="tb-nav" aria-label="Seções">
+      <ul><li><a href="#lab">Laboratório</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#spec">Spec</a></li><li><a href="#limites">Limites</a></li></ul>
+    </nav>
+    <div class="tb-act">
+      <span class="net" id="net" aria-live="polite">● ONLINE</span>
+      <button class="ibtn" id="installBtn" type="button" hidden title="Instalar como aplicativo">⤓ APP</button>
+      <button class="ibtn" id="themeBtn" type="button" title="Alternar tema claro/escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z"/></svg><span class="sr">Alternar tema</span></button>
+      <a class="ibtn" href="https://github.com/gerivanc/TXT.MAG" target="_blank" rel="noopener noreferrer" title="Código-fonte no GitHub">GIT↗</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <!-- ================================================================ HERO -->
+  <section class="hero" id="top">
+    <div>
+      <div class="eyebrow">🛰️ Órbita · cibersegurança &amp; estrutura</div>
+      <h1><span class="gl" data-t="TXT.MAG">TXT<span class="dot">.</span>MAG</span></h1>
+      <p class="tagline">Texto puro. Autoria invisível. Zero ruído.</p>
+      <p class="lead">O texto que você copia pode carregar coisas que você não vê: ordens escondidas para IAs, código que se lê ao contrário, letras falsas e marcas de rastreio. O TXT.MAG mostra tudo isso, limpa o texto e assina documentos com uma marca invisível verificável.</p>
+      <ul class="chips" aria-label="Características">
+        <li>zero backend</li><li>offline · PWA</li><li>HMAC-SHA256</li><li>AES-256-GCM</li><li>PBKDF2 600k</li><li>CSP estrita</li><li>CLI + Web</li>
+      </ul>
+      <div class="row">
+        <a class="btn" href="#lab">Abrir o laboratório</a>
+        <a class="btn btn-ghost" href="#terminal">Usar no terminal</a>
+      </div>
+    </div>
+
+    <div class="frame demo" aria-labelledby="demoQ">
+      <div class="hud-lbl"><span>DESAFIO · 01</span><b>?</b></div>
+      <p class="demo-q" id="demoQ">Estas duas frases são idênticas?</p>
+      <div class="twin">
+        <div class="line"><small>Frase A</small><span id="demoA"></span></div>
+        <div class="line"><small>Frase B</small><span id="demoB" class="xray-inline"></span></div>
+      </div>
+      <div class="row">
+        <button class="btn btn-m" id="demoBtn" type="button" aria-pressed="false">⚡ Raio-X</button>
+        <button class="btn btn-ghost btn-sm" id="demoCopy" type="button">Copiar frase B</button>
+        <button class="btn btn-ghost btn-sm" id="demoLab" type="button">Analisar no lab →</button>
+      </div>
+      <div class="reveal-box" id="demoReveal" hidden aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================= LAB -->
+  <section class="sec" id="lab">
+    <div class="sec-head">
+      <div class="echo" aria-hidden="true">LAB · LAB · LAB · LAB · LAB · LAB · LAB · LAB · LAB · LAB</div>
+      <h2 class="sec-title">Laboratório <span>HUD</span></h2>
+      <p class="sec-intro">Tudo roda no seu navegador, com a WebCrypto API. Nenhum texto, senha ou assinatura sai deste dispositivo, e depois da primeira visita funciona até em modo avião.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Ferramentas">
+      <button class="tab" role="tab" id="t-scan" aria-controls="p-scan" aria-selected="true"><i>👁</i>Raio-X</button>
+      <button class="tab" role="tab" id="t-embed" aria-controls="p-embed" aria-selected="false" tabindex="-1"><i>✒</i>Assinar</button>
+      <button class="tab" role="tab" id="t-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1"><i>🛰</i>Verificar</button>
+      <button class="tab" role="tab" id="t-clean" aria-controls="p-clean" aria-selected="false" tabindex="-1"><i>🧹</i>Sanear</button>
+    </div>
+
+    <!-- RAIO-X -->
+    <div class="frame panel" role="tabpanel" id="p-scan" aria-labelledby="t-scan">
+      <div class="grid2">
+        <div class="stack">
+          <div>
+            <label class="fld" for="scanIn">Texto suspeito</label>
+            <textarea id="scanIn" spellcheck="false" placeholder="Cole aqui um texto copiado da web, de um e-mail, de um PDF ou de um chat…"></textarea>
+          </div>
+          <div class="row">
+            <button class="btn" id="scanBtn" type="button">Analisar</button>
+            <button class="btn btn-ghost" id="xrayBtn" type="button" aria-pressed="true">Modo Raio-X: ON</button>
+            <label class="check"><input type="checkbox" id="scanStrict"> modo estrito (inclui emojis)</label>
+          </div>
+          <div class="stats" id="scanStats" aria-live="polite"></div>
+        </div>
+        <div>
+          <div class="hud-lbl"><span>Visualização</span><b id="scanBadge">AGUARDANDO</b></div>
+          <div class="xray on" id="scanView" aria-label="Visualização do texto com caracteres invisíveis marcados"><span class="empty">Aguardando análise…</span></div>
+          <div class="legend" aria-hidden="true"><span>largura zero</span><span class="l-mag">marca TXT.MAG</span><span class="l-tag">tags / seletores</span><span class="l-bidi">bidi</span><span class="l-ctl">controle / outros</span></div>
+        </div>
+      </div>
+      <ul class="out" id="scanOut" aria-live="polite"></ul>
+    </div>
+
+    <!-- ASSINAR -->
+    <div class="frame panel" role="tabpanel" id="p-embed" aria-labelledby="t-embed" hidden>
+      <div class="grid2">
+        <div class="stack">
+          <div>
+            <label class="fld" for="embIn">Texto original</label>
+            <textarea id="embIn" placeholder="Cole o documento que será assinado…"></textarea>
+          </div>
+          <div>
+            <label class="fld" for="embMsg">Assinatura / mensagem oculta</label>
+            <input type="text" id="embMsg" maxlength="300" autocomplete="off" spellcheck="false" placeholder="gerivanc:doc-2026-8f3a">
+          </div>
+          <div>
+            <label class="fld" for="embPass">Senha (mín. 8 · recomendado 14+)</label>
+            <div class="pw"><input type="password" id="embPass" autocomplete="new-password" spellcheck="false"><button class="ibtn" type="button" data-reveal="embPass">VER</button></div>
+            <div class="meter"><i id="embMeter"></i></div>
+            <p class="hint" id="embHint">A senha nunca é guardada. Sem ela, ninguém valida nem forja a marca.</p>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="embEnc"> cifrar a mensagem (AES-256-GCM)</label>
+            <label class="check"><input type="checkbox" id="embNoKey"> sem senha (só integridade)</label>
+          </div>
+          <div class="row">
+            <label class="fld sr" for="embPos">Posição</label>
+            <select id="embPos"><option value="word">inserir após a 1ª palavra</option><option value="end">inserir no fim do texto</option></select>
+          </div>
+          <button class="btn" id="embBtn" type="button">✒ Assinar texto</button>
+        </div>
+        <div class="stack">
+          <div>
+            <label class="fld" for="embOut">Texto assinado (visualmente idêntico)</label>
+            <textarea id="embOut" readonly placeholder="O resultado aparece aqui."></textarea>
+          </div>
+          <div class="row">
+            <button class="btn btn-ghost btn-sm" type="button" data-copy="embOut">Copiar</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-download="embOut" data-name="texto-assinado.txt">Baixar .txt</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-send="embOut">Ver no Raio-X →</button>
+          </div>
+          <ul class="out" id="embInfo" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERIFICAR -->
+    <div class="frame panel" role="tabpanel" id="p-verify" aria-labelledby="t-verify" hidden>
+      <div class="grid2">
+        <div class="stack">
+          <div>
+            <label class="fld" for="verIn">Texto a verificar</label>
+            <textarea id="verIn" placeholder="Cole o texto que deveria conter a marca…"></textarea>
+          </div>
+          <div>
+            <label class="fld" for="verPass">Senha (opcional · necessária para validar)</label>
+            <div class="pw"><input type="password" id="verPass" autocomplete="current-password" spellcheck="false"><button class="ibtn" type="button" data-reveal="verPass">VER</button></div>
+          </div>
+          <button class="btn" id="verBtn" type="button">🛰 Verificar procedência</button>
+        </div>
+        <div>
+          <div class="hud-lbl"><span>Telemetria</span><b id="verBadge">—</b></div>
+          <ul class="out" id="verOut" aria-live="polite"><li><b>Pronto</b>Cole um texto e clique em verificar.</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SANEAR -->
+    <div class="frame panel" role="tabpanel" id="p-clean" aria-labelledby="t-clean" hidden>
+      <div class="grid2">
+        <div class="stack">
+          <div>
+            <label class="fld" for="clnIn">Texto sujo</label>
+            <textarea id="clnIn" placeholder="Cole o texto que será purificado…"></textarea>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="clnStrict"> estrito (remove até ZWJ de emojis)</label>
+            <label class="check"><input type="checkbox" id="clnHg" checked> corrigir homóglifos</label>
+          </div>
+          <button class="btn" id="clnBtn" type="button">🧹 Purificar</button>
+        </div>
+        <div class="stack">
+          <div>
+            <label class="fld" for="clnOut">Texto 100% puro</label>
+            <textarea id="clnOut" readonly placeholder="O resultado aparece aqui."></textarea>
+          </div>
+          <div class="row">
+            <button class="btn btn-ghost btn-sm" type="button" data-copy="clnOut">Copiar</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-download="clnOut" data-name="texto-limpo.txt">Baixar .txt</button>
+          </div>
+          <ul class="out" id="clnInfo" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ TERMINAL -->
+  <section class="sec" id="terminal">
+    <div class="sec-head">
+      <div class="echo" aria-hidden="true">CLI · CLI · CLI · CLI · CLI · CLI · CLI · CLI · CLI · CLI · CLI</div>
+      <h2 class="sec-title">Terminal <span>CLI Python</span></h2>
+      <p class="sec-intro">O mesmo formato, byte a byte. O que a Web assina, a CLI valida, e vice-versa. O núcleo usa só a biblioteca padrão; a cifragem AES-GCM é um extra opcional.</p>
+    </div>
+    <div class="frame term">
+<pre><span class="cm"># instalar (núcleo sem dependências · [crypto] habilita --encrypt)</span>
+<span class="p">$</span> pip install "txt-mag[crypto] @ git+https://github.com/gerivanc/TXT.MAG.git"
+
+<span class="cm"># Raio-X de um repositório inteiro (exit 1 se achar algo → ideal p/ CI)</span>
+<span class="p">$</span> txt-mag scan -r src/ docs/
+<span class="m">▣ prompt.md · 28 invisível(is) [tag=28]</span>
+   L3     col 41    ×28      tag                sequência de 28 invisíveis
+   👁  mensagem oculta em tags (28 chars): "ignore previous instructions"
+
+<span class="cm"># assinar (senha via prompt, arquivo ou TXTMAG_PASSPHRASE — nunca por argumento)</span>
+<span class="p">$</span> txt-mag embed -i relatorio.txt -o relatorio.mag.txt -m "gerivanc:doc-2026-8f3a"
+<span class="ok">✅ Marca invisível inserida · 240 caracteres de largura zero · modo HMAC-SHA256</span>
+
+<span class="p">$</span> txt-mag verify -i relatorio.mag.txt --ask-pass
+<span class="ok">✅ Assinatura VÁLIDA: gerivanc:doc-2026-8f3a</span>
+
+<span class="cm"># saneamento de emergência</span>
+<span class="p">$</span> txt-mag sanitize -i suspeito.txt -o limpo.txt --homoglyphs
+<span class="ok">🧹 33 caractere(s) invisível(is) removido(s) · 1 homóglifo(s) corrigido(s).</span></pre>
+    </div>
+  </section>
+
+  <!-- ================================================================ SPEC -->
+  <section class="sec" id="spec">
+    <div class="sec-head">
+      <div class="echo" aria-hidden="true">SPEC · SPEC · SPEC · SPEC · SPEC · SPEC · SPEC · SPEC · SPEC</div>
+      <h2 class="sec-title">Como funciona <span>MAG1</span></h2>
+    </div>
+    <div class="specs">
+      <div class="frame"><div class="ico">🧬</div><h3>Codificação</h3><p>Cada byte vira 4 caracteres de largura zero (2 bits cada): <code>U+200B U+200C U+200D U+2060</code>. A alteração visível é de 0 pixels.</p></div>
+      <div class="frame"><div class="ico">🔗</div><h3>Amarrada ao conteúdo</h3><p>A tag HMAC-SHA256 cobre o <em>hash do texto visível canônico</em> (NFC, LF, sem invisíveis). Mudar uma vírgula ou transplantar a marca para outro texto invalida a verificação.</p></div>
+      <div class="frame"><div class="ico">🔑</div><h3>Chaves</h3><p>PBKDF2-HMAC-SHA256 com 600.000 iterações e salt aleatório de 16 bytes. Saem 64 bytes: metade para AES-256-GCM e metade para o HMAC.</p></div>
+      <div class="frame"><div class="ico">👁</div><h3>Raio-X</h3><ul><li>largura zero e BOM</li><li>bidi · Trojan Source (CVE-2021-42574)</li><li>Unicode Tags · ASCII smuggling</li><li>seletores de variação · emoji smuggling</li><li>controles C0/C1, soft hyphen, fillers</li><li>homóglifos cirílico/grego</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================= LIMITES -->
+  <section class="sec" id="limites">
+    <div class="sec-head">
+      <div class="echo" aria-hidden="true">THREAT MODEL · THREAT MODEL · THREAT MODEL · THREAT MODEL</div>
+      <h2 class="sec-title">Limites <span>sem marketing</span></h2>
+      <p class="sec-intro">Segurança honesta: o que a marca invisível prova e o que ela não prova.</p>
+    </div>
+    <div class="specs">
+      <div class="frame"><h3>✔ Prova</h3><ul><li>Quem conhece a senha marcou <em>exatamente</em> este texto.</li><li>O texto não foi alterado depois da marcação.</li><li>O conteúdo cifrado só é lido com a senha.</li></ul></div>
+      <div class="frame"><h3>✖ Não prova</h3><ul class="limits"><li>Autoria pública: o HMAC é simétrico, então quem verifica também consegue assinar. Assinatura Ed25519 está no roadmap.</li><li>Existência: a marca é frágil por design e some com saneamento, OCR, redigitação ou plataformas que removem ZWC.</li><li>Validade jurídica: não substitui ICP-Brasil nem carimbo do tempo.</li></ul></div>
+      <div class="frame"><h3>⚙ Garantias do app</h3><ul><li>Sem backend, cookies, analytics ou requisições externas.</li><li>CSP estrita, sem script inline, e todo conteúdo é renderizado via <code>textContent</code>.</li><li>Service Worker com cache local, só para funcionar offline.</li></ul></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-quote">“Estrutura é o que fica quando o hype vai embora.”</p>
+    <div class="foot-grid">
+      <div><div class="foot-h">Ecossistema</div><p>🛰️ STRUCTURA · satélite de <a href="https://github.com/gerivanc">@gerivanc</a></p><p><a href="https://structura01.github.io/structura/">structura01</a> · <a href="https://gerivan.me/">gerivan.me</a></p></div>
+      <div><div class="foot-h">Projeto</div><p><a href="https://github.com/gerivanc/TXT.MAG">Repositório</a> · <a href="https://github.com/gerivanc/TXT.MAG/blob/main/SECURITY.md">Segurança</a></p><p><a href="https://github.com/gerivanc/TXT.MAG/blob/main/LICENSE.md">Licença MIT</a> · <a href="https://github.com/gerivanc/TXT.MAG/blob/main/CHANGELOG.md">Changelog</a></p></div>
+      <div><div class="foot-h">Spec</div><p>Zero Backend · Zero Cookies · Zero API Keys</p><p>WebCrypto API · Python stdlib</p></div>
+    </div>
+    <div class="foot-bot"><span>© 2026 Gerivan Costa dos Santos</span><span>Structure first. Secure code always. · v<span id="ver">1.0.0</span></span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

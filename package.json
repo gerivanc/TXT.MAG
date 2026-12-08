@@ -1,0 +1,12 @@
+{
+  "name": "txt-mag-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TXT.MAG — testes do núcleo JavaScript (paridade com a CLI Python). Sem dependências.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/web_vectors.test.mjs"
+  }
+}

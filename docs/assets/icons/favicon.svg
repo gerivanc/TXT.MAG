@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>TXT.MAG</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9df6ff"/>
+      <stop offset=".55" stop-color="#3ee6ff"/>
+      <stop offset="1" stop-color="#a35bff"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M60 14H404L498 108V452L452 498H108L14 404V60Z" fill="#000"/>
+  <path d="M60 14H404L498 108V452L452 498H108L14 404V60Z" fill="none" stroke="url(#g)" stroke-width="22" stroke-linejoin="miter"/>
+  <g fill="none" stroke-width="34" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M178 136H112V376H178" stroke="#ff2bd6" opacity=".85" transform="translate(-18 10)"/>
+    <path d="M334 136H400V376H334" stroke="#ff2bd6" opacity=".85" transform="translate(18 -10)"/>
+    <path d="M178 136H112V376H178" stroke="#3ee6ff" filter="url(#glow)"/>
+    <path d="M334 136H400V376H334" stroke="#3ee6ff" filter="url(#glow)"/>
+  </g>
+  <rect x="204" y="204" width="104" height="104" fill="#3ee6ff" filter="url(#glow)"/>
+  <rect x="204" y="204" width="104" height="104" fill="#9df6ff"/>
+</svg>

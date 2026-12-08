@@ -1,0 +1,5 @@
+# Finais de linha LF em tudo que é texto (o hash canônico normaliza, mas o repo fica previsível)
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.woff2 binary

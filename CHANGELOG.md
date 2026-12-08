@@ -1,0 +1,38 @@
+# Changelog
+
+Todas as mudanças relevantes deste projeto são documentadas aqui.
+Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
+
+## [Não lançado]
+
+### Planejado
+- Assinatura **Ed25519** (chave pública verificável por qualquer pessoa), com formato `MAG2`.
+- Publicação no PyPI (`pip install txt-mag`).
+- Transferência air-gapped por QR Code.
+
+## [1.0.0] - 2026-12-07
+
+### Adicionado
+- **Formato MAG1**: payload binário em 4 caracteres de largura zero (2 bits/char), com magic `MG` e versão.
+- **Assinatura HMAC-SHA256 amarrada ao conteúdo**: a tag cobre o `SHA-256` do texto visível canônico, então alterar o texto ou transplantar a marca invalida a verificação.
+- **PBKDF2-HMAC-SHA256** com 600.000 iterações e salt de 16 bytes; senha mínima de 8 caracteres.
+- **Cifragem opcional AES-256-GCM** da mensagem (cabeçalho como AAD).
+- **Raio-X** (`scan`): largura zero, BOM, bidi/Trojan Source, Unicode Tags (decodifica ASCII smuggling), seletores de variação (decodifica emoji smuggling), controles C0/C1, soft hyphen, fillers e homóglifos latino × cirílico/grego.
+- **Saneamento** com preservação de emojis legítimos (ZWJ/VS16) e modo `--strict`; correção opcional de homóglifos.
+- CLI com `embed`, `verify` (alias `extract`), `scan` (arquivos/diretórios, `--json`, exit codes para CI) e `sanitize` (`--in-place`, stdin/stdout).
+- Senha lida por prompt, `--pass-file` ou `TXTMAG_PASSPHRASE`, nunca por argumento.
+- **HUD Web (PWA)** com abas Raio-X/Assinar/Verificar/Sanear, demo "duas frases idênticas", Service Worker offline, instalação, tema claro/escuro e o design system Neon Chamfer.
+- Favicons (SVG, ICO, PNG 32/192/512, maskable, apple-touch) e imagem Open Graph.
+- Testes Python + vetores compartilhados com o núcleo JavaScript (paridade byte a byte).
+- CI (Python 3.8–3.13, Node 22, dogfood do próprio Raio-X), Dependabot e hook de `pre-commit`.
+
+### Segurança (em relação ao protótipo)
+- A "assinatura" deixou de ser só Base64: era forjável, removível e transplantável.
+- Corrigido um **XSS**: o payload decodificado era inserido via `innerHTML`.
+- Script inline e `onclick` foram removidos; agora há CSP estrita.
+- Saneamento ampliado de 4 caracteres para todas as classes de invisíveis/perigosos.
+- O `CNAME` estava inválido (tinha uma `/` no final).
+- Saída do terminal com controles escapados (anti terminal-injection).
+
+[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/gerivanc/TXT.MAG/releases/tag/v1.0.0
