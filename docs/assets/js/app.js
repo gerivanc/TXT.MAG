@@ -3,7 +3,7 @@
    Regra de ouro: NENHUM dado do usuário vai para innerHTML. Só textContent
    e createElement. CSP proíbe script inline; nada sai do navegador.
    ========================================================================== */
-import * as mag from './mag-core.js';
+import * as mag from './mag-core.js?v=1.0.3';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -452,6 +452,18 @@ if (!isStandalone() && isMobile) {
 }
 if (isMobile && !isStandalone()) $('installBtn').hidden = false;
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js').catch(() => { /* sem SW: segue online */ });
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  // updateViaCache:'none' → o navegador sempre confere se há sw.js novo.
+  // Quando uma versão nova assume o controle, recarrega UMA vez para HTML e JS
+  // ficarem da mesma versão (antes o celular podia rodar HTML novo com JS antigo).
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+    .then((reg) => { reg.update().catch(() => {}); })
+    .catch(() => { /* sem SW: segue online */ });
 }

@@ -10,6 +10,15 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - Publicação no PyPI (`pip install txt-mag`).
 - Transferência air-gapped por QR Code.
 
+## [1.0.3] - 2026-12-08
+
+### Corrigido
+- **Botões Limpar/Colar sem efeito no celular.** O Service Worker servia o `app.js` antigo do cache (cache primeiro), enquanto o HTML vinha novo da rede. A página mostrava os botões, mas o script não sabia tratá-los. Além disso, a instalação do SW lia os arquivos pelo cache HTTP do navegador (10 min no GitHub Pages) e podia gravar a versão antiga já no cache novo.
+  - HTML, JS, CSS e manifest agora são **rede primeiro** (`cache: 'no-cache'`), com o cache só como reserva offline. Fontes e imagens continuam cache primeiro.
+  - A instalação do SW busca cada arquivo com `cache: 'reload'`.
+  - Registro com `updateViaCache: 'none'` e `reg.update()` a cada visita. Quando uma versão nova assume o controle, a página recarrega uma única vez.
+  - Os arquivos de CSS/JS passam a ter versão na URL (`?v=1.0.3`).
+
 ## [1.0.2] - 2026-12-08
 
 ### Adicionado
@@ -56,7 +65,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - O `CNAME` estava inválido (tinha uma `/` no final).
 - Saída do terminal com controles escapados (anti terminal-injection).
 
-[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.2...HEAD
+[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/gerivanc/TXT.MAG/releases/tag/v1.0.0
