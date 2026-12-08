@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/gerivanc/TXT.MAG/actions/workflows/ci.yml/badge.svg)](https://github.com/gerivanc/TXT.MAG/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3ee6ff.svg)](LICENSE.md)
-[![Python 3.8+](https://img.shields.io/badge/Python-3.8+-000000.svg?logo=python)](https://www.python.org/)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-000000.svg?logo=python)](https://www.python.org/)
 [![Web](https://img.shields.io/badge/Web-PWA%20%7C%20Vanilla%20JS-ff2bd6.svg)](https://txt-mag.gerivan.me/)
 [![Changelog](https://img.shields.io/badge/Changelog-1.0.3-a35bff.svg)](CHANGELOG.md)
 
@@ -156,7 +156,7 @@ TXT.MAG/
 │   ├── web_vectors.test.mjs    # node --test (paridade JS)
 │   └── vectors.json            # vetores compartilhados
 ├── scripts/                    # gen_vectors.py · ícone maskable
-├── .github/                    # CI (Python 3.8–3.13, Node, dogfood) · Dependabot
+├── .github/                    # CI (Python 3.10–3.15, Node, dogfood) · Dependabot
 ├── .pre-commit-hooks.yaml
 ├── pyproject.toml · package.json
 ├── CHANGELOG.md · SECURITY.md · LICENSE.md

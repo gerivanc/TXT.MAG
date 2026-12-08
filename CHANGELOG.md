@@ -5,6 +5,12 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 
 ## [Não lançado]
 
+### Corrigido
+- **CI quebrando em todo commit:** o job "CLI · Python 3.8" falhava porque o `ubuntu-latest` passou a ser o Ubuntu 26.04, que não tem Python 3.8 (fim de vida em out/2024). A matriz passou a ser 3.10, 3.12, 3.13, 3.14 e 3.15, só versões publicadas para esse runner.
+
+### Alterado
+- Requisito mínimo do pacote: `requires-python >= 3.10`, alinhado ao que o CI de fato testa.
+
 ### Planejado
 - Assinatura **Ed25519** (chave pública verificável por qualquer pessoa), com formato `MAG2`.
 - Publicação no PyPI (`pip install txt-mag`).

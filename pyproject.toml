@@ -9,7 +9,7 @@ description = "Texto Magnífico: autoria invisível verificável (HMAC/AES-GCM e
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Gerivan Costa dos Santos", email = "gerivanc@users.noreply.github.com" }]
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 dependencies = []
 keywords = ["steganography", "zero-width", "unicode", "trojan-source", "prompt-injection", "homoglyph", "sanitizer", "hmac"]
 classifiers = [
