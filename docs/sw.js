@@ -5,7 +5,7 @@
    - Na instalação, cada arquivo é buscado com cache:'reload' (ignora o cache HTTP
      do navegador, que no GitHub Pages dura 10 min e podia gravar a versão antiga).
    Não intercepta outras origens e não guarda dados do usuário. */
-const VERSION = 'txtmag-v1.0.3';
+const VERSION = 'txtmag-v1.0.5';
 const SHELL = [
   './',
   'index.html',

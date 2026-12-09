@@ -6,27 +6,27 @@
 
 ---
 
-## 📦 Versão atual · `1.0.4` · 08/12/2026
+## 📦 Versão atual · `1.0.5` · 09/12/2026
 
 | | |
 | :--- | :--- |
-| **Web** | [txt-mag.gerivan.me](https://txt-mag.gerivan.me/) · PWA offline · cache `txtmag-v1.0.3` |
+| **Web** | [txt-mag.gerivan.me](https://txt-mag.gerivan.me/) · PWA offline · cache `txtmag-v1.0.5` |
 | **CLI** | `pip install "txt-mag[crypto] @ git+https://github.com/gerivanc/TXT.MAG.git"` |
 | **Python** | 3.10 ou mais novo (CI: 3.10 · 3.12 · 3.13 · 3.14 · 3.15) |
 | **Formato** | `MAG1` (inalterado desde 1.0.0, então marcas antigas continuam válidas) |
-| **Releases** | [github.com/gerivanc/TXT.MAG/releases](https://github.com/gerivanc/TXT.MAG/releases) · tags `v1.0.0`–`v1.0.4` |
+| **Releases** | [github.com/gerivanc/TXT.MAG/releases](https://github.com/gerivanc/TXT.MAG/releases) · tags `v1.0.0`–`v1.0.5` |
 | **CI** | [![CI](https://github.com/gerivanc/TXT.MAG/actions/workflows/ci.yml/badge.svg)](https://github.com/gerivanc/TXT.MAG/actions/workflows/ci.yml) |
 
 ### O que mudou
 
-- 🛠️ **CI estável de novo.** O `ubuntu-latest` virou Ubuntu 26.04, que não tem Python 3.8, e o job da matriz falhava em todo commit. A matriz agora é 3.10–3.15, e o CI #11 passou com 7 jobs verdes.
-- 📐 **Requisito mínimo:** `requires-python >= 3.10`.
-- 🔄 **Ações do GitHub atualizadas** pelo Dependabot: `checkout` 7, `setup-python` 7, `setup-node` 7.
+- 📂 **Abrir arquivo e arrastar-e-soltar** em todas as abas do Laboratório, com leitura 100% local (até 5 MB, BOM preservado, fallback Windows-1252).
+- 📍 **"Onde estão" no Raio-X:** linha e coluna de cada trecho invisível, no mesmo formato da CLI.
+- ⌨️ **`Ctrl`/`⌘` + `Enter`** executa a ação da aba atual.
+- 🧹 **Sanear → "Conferir no Raio-X →"** para comprovar o texto purificado.
 
 ### Compatibilidade
 
-- Nenhuma mudança no formato `MAG1`: textos assinados em qualquer versão 1.0.x continuam verificáveis, na Web e na CLI.
-- Python 3.8 e 3.9 deixaram de ser suportados: o pacote agora exige 3.10+. A versão `1.0.3` ainda declarava `>=3.8`, mas o CI não conseguia mais testá-la nessas versões.
+- Nenhuma mudança no formato `MAG1` nem na CLI: só a interface Web mudou.
 
 ---
 
@@ -34,6 +34,7 @@
 
 | Versão | Data | Destaque |
 | :--- | :--- | :--- |
+| **1.0.5** | 09/12/2026 | Web: abrir/arrastar arquivo, linha·coluna no Raio-X e atalho Ctrl+Enter |
 | **1.0.4** | 08/12/2026 | CI com Python 3.10–3.15 (Ubuntu 26.04) e ações do GitHub na v7 |
 | **1.0.3** | 08/12/2026 | Celular rodava `app.js` antigo do cache; Service Worker em rede primeiro |
 | **1.0.2** | 08/12/2026 | Botões **✕ Limpar** e **📋 Colar** em todas as abas do Laboratório |

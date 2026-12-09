@@ -172,12 +172,16 @@ code, kbd, pre, .mono { font-family: var(--f-mono); }
 .mini:hover, .mini:focus-visible { border-color: var(--c); background: rgba(62, 230, 255, .1); color: var(--c2); }
 .mini[data-clear]:hover { border-color: var(--bad); color: var(--bad); background: rgba(255, 77, 109, .08); }
 .mini[hidden] { display: none; }
+@media (max-width: 480px) { .fld-row { flex-wrap: wrap; } .fld-act { flex-wrap: wrap; } }
 label.fld { display: block; font: .7rem var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin: 0 0 .4rem; }
 textarea, input[type="text"], input[type="password"], select {
   width: 100%; font: .95rem/1.55 var(--f-mono); color: var(--text); background: var(--panel2); border: 1px solid var(--line-soft); padding: .8rem .9rem; border-radius: 0; }
 textarea { min-height: 190px; resize: vertical; }
 textarea:focus, input:focus, select:focus { border-color: var(--c); box-shadow: var(--glow); outline: none; }
 textarea[readonly] { border-style: dashed; }
+textarea.drop { border-color: var(--c); border-style: dashed; box-shadow: var(--glow); background: rgba(62, 230, 255, .06); }
+kbd { font: .8em var(--f-mono); padding: .05em .4em; border: 1px solid var(--line-soft); background: var(--panel2); }
+.out li { white-space: pre-line; }
 .stack > * + * { margin-top: 1rem; }
 .check { display: flex; gap: .55rem; align-items: center; font-size: .92rem; color: var(--mute); cursor: pointer; }
 .check input { accent-color: var(--c); width: 1.05rem; height: 1.05rem; }

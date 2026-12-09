@@ -3,7 +3,7 @@
    Regra de ouro: NENHUM dado do usuário vai para innerHTML. Só textContent
    e createElement. CSP proíbe script inline; nada sai do navegador.
    ========================================================================== */
-import * as mag from './mag-core.js?v=1.0.3';
+import * as mag from './mag-core.js?v=1.0.5';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -173,6 +173,23 @@ function stat(value, label, alert = false) {
   s.append(el('b', '', String(value)), el('span', '', label));
   return s;
 }
+/** Agrupa achados consecutivos da mesma categoria e devolve linha/coluna (1-based, em code points), como a CLI. */
+const MAX_LOC = 12;
+function locate(rep) {
+  const runs = [];
+  let line = 1, col = 1, fi = 0;
+  const fs = rep.findings;
+  for (let i = 0; i < rep.chars.length && fi < fs.length; i++) {
+    if (fs[fi].index === i) {
+      const last = runs[runs.length - 1];
+      if (last && last.end === i && last.cat === fs[fi].category) { last.n++; last.end = i + 1; }
+      else runs.push({ line, col, n: 1, cat: fs[fi].category, end: i + 1 });
+      fi++;
+    }
+    if (rep.chars[i] === '\n') { line++; col = 1; } else col++;
+  }
+  return runs;
+}
 async function runScan() {
   const text = $('scanIn').value;
   const rep = renderXray($('scanView'), text, { on: xrayOn, strict: $('scanStrict').checked });
@@ -199,6 +216,11 @@ async function runScan() {
   }
   for (const h of rep.homoglyphs) {
     out.append(li('warn', `Homóglifo · ${h.scripts.join(' + ')}`, quoted(`"${h.word}" parece latino, mas não é. Forma segura: `, h.suggestion)));
+  }
+  const where = locate(rep);
+  if (where.length) {
+    const more = where.length > MAX_LOC ? ` · +${where.length - MAX_LOC} trecho(s)` : '';
+    out.append(li('', 'Onde estão', where.slice(0, MAX_LOC).map((w) => `L${w.line} · col ${w.col} · ${w.n > 1 ? `×${w.n} ` : ''}${CAT_LABEL[w.cat] || w.cat}`).join('\n') + more));
   }
   const cats = Object.entries(rep.counts);
   if (cats.length) out.append(li('', 'Categorias', cats.map(([k, v]) => `${CAT_LABEL[k] || k}: ${v}`).join(' · ')));
@@ -371,6 +393,54 @@ if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
     });
   });
 }
+
+/* ------------------------------------------- abrir arquivo / arrastar */
+// Leitura 100% local (File API). O BOM é preservado de propósito: ele é um
+// achado do Raio-X. UTF-8 inválido cai para Windows-1252 (arquivos antigos do Windows).
+const MAX_FILE = 5 * 1024 * 1024;
+async function loadFile(file, ta) {
+  if (!file) return;
+  if (file.size > MAX_FILE) { toast(`Arquivo grande demais (${(file.size / 1048576).toFixed(1)} MB). Limite: 5 MB. Use a CLI.`); return; }
+  const buf = await file.arrayBuffer();
+  let text, legacy = false;
+  try { text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buf); } catch {
+    text = new TextDecoder('windows-1252').decode(buf); legacy = true;
+  }
+  const nul = (text.match(/\u0000/g) || []).length;
+  if (nul > 8 && nul > text.length / 100) { toast('Isso parece um arquivo binário, não texto. Nada foi carregado.'); return; }
+  ta.value = text;
+  ta.dispatchEvent(new Event('input'));
+  ta.focus();
+  toast(`${file.name} carregado${legacy ? ' (lido como Windows-1252)' : ''}. Nada saiu do dispositivo.`);
+}
+const fileIn = $('fileIn');
+let fileTarget = null;
+fileIn.addEventListener('change', () => { const f = fileIn.files[0]; fileIn.value = ''; if (fileTarget) loadFile(f, fileTarget).catch(() => toast('Não foi possível ler o arquivo.')); });
+document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => { fileTarget = $(b.dataset.open); fileIn.click(); }));
+for (const id of ['scanIn', 'embIn', 'verIn', 'clnIn']) {
+  const ta = $(id);
+  ta.addEventListener('dragover', (e) => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); ta.classList.add('drop'); } });
+  ta.addEventListener('dragleave', () => ta.classList.remove('drop'));
+  ta.addEventListener('drop', (e) => {
+    ta.classList.remove('drop');
+    const f = e.dataTransfer && e.dataTransfer.files[0];
+    if (!f) return; // texto arrastado: comportamento normal do navegador
+    e.preventDefault();
+    loadFile(f, ta).catch(() => toast('Não foi possível ler o arquivo.'));
+  });
+}
+// Evita que um arquivo solto fora dos campos abra no lugar do app.
+addEventListener('dragover', (e) => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+addEventListener('drop', (e) => { if (e.dataTransfer && e.dataTransfer.files.length) e.preventDefault(); });
+
+/* ----------------------------------------------- atalho Ctrl/⌘ + Enter */
+const RUN = { 'p-scan': 'scanBtn', 'p-embed': 'embBtn', 'p-verify': 'verBtn', 'p-clean': 'clnBtn' };
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || e.isComposing) return;
+  const panel = e.target.closest && e.target.closest('[role="tabpanel"]');
+  const btn = panel && $(RUN[panel.id]);
+  if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+});
 
 /* ------------------------------------------------------- PWA / offline */
 const net = $('net');

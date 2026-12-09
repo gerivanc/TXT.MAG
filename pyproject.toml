@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "txt-mag"
-version = "1.0.4"
+version = "1.0.5"
 description = "Texto Magnífico: autoria invisível verificável (HMAC/AES-GCM em largura zero) + Raio-X de Unicode (Trojan Source, ASCII smuggling, homóglifos)."
 readme = "README.md"
 license = { text = "MIT" }

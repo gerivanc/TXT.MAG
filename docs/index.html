@@ -30,9 +30,9 @@
 <meta name="apple-mobile-web-app-title" content="TXT.MAG">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="fonts/orbitron-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/txtmag.css?v=1.0.3">
-<script src="assets/js/prefs.js?v=1.0.3"></script>
-<script type="module" src="assets/js/app.js?v=1.0.3"></script>
+<link rel="stylesheet" href="assets/css/txtmag.css?v=1.0.5">
+<script src="assets/js/prefs.js?v=1.0.5"></script>
+<script type="module" src="assets/js/app.js?v=1.0.5"></script>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -90,7 +90,7 @@
     <div class="sec-head">
       <div class="echo" aria-hidden="true">LAB · LAB · LAB · LAB · LAB · LAB · LAB · LAB · LAB · LAB</div>
       <h2 class="sec-title">Laboratório <span>HUD</span></h2>
-      <p class="sec-intro">Tudo roda no seu navegador, com a WebCrypto API. Nenhum texto, senha ou assinatura sai deste dispositivo, e depois da primeira visita funciona até em modo avião.</p>
+      <p class="sec-intro">Tudo roda no seu navegador, com a WebCrypto API. Nenhum texto, senha ou assinatura sai deste dispositivo, e depois da primeira visita funciona até em modo avião. Arraste um arquivo para qualquer campo e use <kbd>Ctrl</kbd>+<kbd>Enter</kbd> para executar a aba atual.</p>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Ferramentas">
@@ -105,7 +105,7 @@
       <div class="grid2">
         <div class="stack">
           <div>
-            <div class="fld-row"><label class="fld" for="scanIn">Texto suspeito</label><span class="fld-act"><button class="mini" type="button" data-paste="scanIn" hidden title="Substituir pelo conteúdo da área de transferência">📋 Colar</button><button class="mini" type="button" data-clear="scan" title="Apagar o texto e os resultados desta aba">✕ Limpar</button></span></div>
+            <div class="fld-row"><label class="fld" for="scanIn">Texto suspeito</label><span class="fld-act"><button class="mini" type="button" data-open="scanIn" title="Abrir um arquivo de texto deste dispositivo (ou arraste-o para o campo)">📂 Abrir</button><button class="mini" type="button" data-paste="scanIn" hidden title="Substituir pelo conteúdo da área de transferência">📋 Colar</button><button class="mini" type="button" data-clear="scan" title="Apagar o texto e os resultados desta aba">✕ Limpar</button></span></div>
             <textarea id="scanIn" spellcheck="false" placeholder="Cole aqui um texto copiado da web, de um e-mail, de um PDF ou de um chat…"></textarea>
           </div>
           <div class="row">
@@ -129,7 +129,7 @@
       <div class="grid2">
         <div class="stack">
           <div>
-            <div class="fld-row"><label class="fld" for="embIn">Texto original</label><span class="fld-act"><button class="mini" type="button" data-paste="embIn" hidden title="Substituir pelo conteúdo da área de transferência">📋 Colar</button><button class="mini" type="button" data-clear="embed" title="Apagar o texto e os resultados desta aba">✕ Limpar</button></span></div>
+            <div class="fld-row"><label class="fld" for="embIn">Texto original</label><span class="fld-act"><button class="mini" type="button" data-open="embIn" title="Abrir um arquivo de texto deste dispositivo (ou arraste-o para o campo)">📂 Abrir</button><button class="mini" type="button" data-paste="embIn" hidden title="Substituir pelo conteúdo da área de transferência">📋 Colar</button><button class="mini" type="button" data-clear="embed" title="Apagar o texto e os resultados desta aba">✕ Limpar</button></span></div>
             <textarea id="embIn" placeholder="Cole o documento que será assinado…"></textarea>
           </div>
           <div>
@@ -172,7 +172,7 @@
       <div class="grid2">
         <div class="stack">
           <div>
-            <div class="fld-row"><label class="fld" for="verIn">Texto a verificar</label><span class="fld-act"><button class="mini" type="button" data-paste="verIn" hidden title="Substituir pelo conteúdo da área de transferência">📋 Colar</button><button class="mini" type="button" data-clear="verify" title="Apagar o texto e os resultados desta aba">✕ Limpar</button></span></div>
+            <div class="fld-row"><label class="fld" for="verIn">Texto a verificar</label><span class="fld-act"><button class="mini" type="button" data-open="verIn" title="Abrir um arquivo de texto deste dispositivo (ou arraste-o para o campo)">📂 Abrir</button><button class="mini" type="button" data-paste="verIn" hidden title="Substituir pelo conteúdo da área de transferência">📋 Colar</button><button class="mini" type="button" data-clear="verify" title="Apagar o texto e os resultados desta aba">✕ Limpar</button></span></div>
             <textarea id="verIn" placeholder="Cole o texto que deveria conter a marca…"></textarea>
           </div>
           <div>
@@ -193,7 +193,7 @@
       <div class="grid2">
         <div class="stack">
           <div>
-            <div class="fld-row"><label class="fld" for="clnIn">Texto sujo</label><span class="fld-act"><button class="mini" type="button" data-paste="clnIn" hidden title="Substituir pelo conteúdo da área de transferência">📋 Colar</button><button class="mini" type="button" data-clear="clean" title="Apagar o texto e os resultados desta aba">✕ Limpar</button></span></div>
+            <div class="fld-row"><label class="fld" for="clnIn">Texto sujo</label><span class="fld-act"><button class="mini" type="button" data-open="clnIn" title="Abrir um arquivo de texto deste dispositivo (ou arraste-o para o campo)">📂 Abrir</button><button class="mini" type="button" data-paste="clnIn" hidden title="Substituir pelo conteúdo da área de transferência">📋 Colar</button><button class="mini" type="button" data-clear="clean" title="Apagar o texto e os resultados desta aba">✕ Limpar</button></span></div>
             <textarea id="clnIn" placeholder="Cole o texto que será purificado…"></textarea>
           </div>
           <div class="row">
@@ -210,6 +210,7 @@
           <div class="row">
             <button class="btn btn-ghost btn-sm" type="button" data-copy="clnOut">Copiar</button>
             <button class="btn btn-ghost btn-sm" type="button" data-download="clnOut" data-name="texto-limpo.txt">Baixar .txt</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-send="clnOut">Conferir no Raio-X →</button>
           </div>
           <ul class="out" id="clnInfo" aria-live="polite"></ul>
         </div>
@@ -284,7 +285,7 @@
       <div><div class="foot-h">Projeto</div><p><a href="https://github.com/gerivanc/TXT.MAG">Repositório</a> · <a href="https://github.com/gerivanc/TXT.MAG/blob/main/SECURITY.md">Segurança</a></p><p><a href="https://github.com/gerivanc/TXT.MAG/blob/main/LICENSE.md">Licença MIT</a> · <a href="https://github.com/gerivanc/TXT.MAG/blob/main/CHANGELOG.md">Changelog</a></p></div>
       <div><div class="foot-h">Spec</div><p>Zero Backend · Zero Cookies · Zero API Keys</p><p>WebCrypto API · Python stdlib</p></div>
     </div>
-    <div class="foot-bot"><span>© 2026 Gerivan Costa dos Santos</span><span>Structure first. Secure code always. · v<span id="ver">1.0.4</span></span></div>
+    <div class="foot-bot"><span>© 2026 Gerivan Costa dos Santos</span><span>Structure first. Secure code always. · v<span id="ver">1.0.5</span></span></div>
   </div>
 </footer>
 
@@ -301,6 +302,7 @@
   </div>
 </div>
 
+<input type="file" id="fileIn" hidden accept=".txt,.md,.markdown,.csv,.tsv,.json,.jsonl,.xml,.html,.htm,.yml,.yaml,.toml,.ini,.cfg,.log,.srt,.vtt,.py,.js,.mjs,.ts,.tsx,.jsx,.c,.h,.cpp,.hpp,.rs,.go,.java,.kt,.cs,.php,.rb,.sh,.ps1,.bat,.sql,.css,.tex,.eml,text/*">
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

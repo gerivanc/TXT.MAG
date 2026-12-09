@@ -10,6 +10,17 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - Publicação no PyPI (`pip install txt-mag`).
 - Transferência air-gapped por QR Code.
 
+## [1.0.5] - 2026-12-09
+
+### Adicionado
+- **Web · abrir arquivo e arrastar-e-soltar.** Botão **📂 Abrir** em cada aba do Laboratório e suporte a soltar um arquivo direto no campo. A leitura é 100% local (File API), com limite de 5 MB. O BOM é preservado para o Raio-X detectá-lo, e UTF-8 inválido é lido como Windows-1252. Arquivos binários são recusados.
+- **Web · "Onde estão" no Raio-X.** Cada trecho de invisíveis aparece com linha e coluna (`L3 · col 41 · ×28 tag`), no mesmo formato da CLI.
+- **Web · atalho `Ctrl`/`⌘` + `Enter`** executa a ação da aba atual (Analisar, Assinar, Verificar, Purificar).
+- **Web · Sanear → "Conferir no Raio-X →"** para comprovar que o texto purificado ficou limpo.
+
+### Alterado
+- Service Worker `txtmag-v1.0.5` e `?v=1.0.5` nos arquivos da Web, para o PWA receber o código novo.
+
 ## [1.0.4] - 2026-12-08
 
 ### Corrigido
@@ -77,7 +88,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - O `CNAME` estava inválido (tinha uma `/` no final).
 - Saída do terminal com controles escapados (anti terminal-injection).
 
-[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.4...HEAD
+[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.5...HEAD
+[1.0.5]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.1...v1.0.2
