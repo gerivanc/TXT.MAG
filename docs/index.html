@@ -30,9 +30,9 @@
 <meta name="apple-mobile-web-app-title" content="TXT.MAG">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="fonts/orbitron-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/txtmag.css?v=1.0.5">
-<script src="assets/js/prefs.js?v=1.0.5"></script>
-<script type="module" src="assets/js/app.js?v=1.0.5"></script>
+<link rel="stylesheet" href="assets/css/txtmag.css?v=1.0.6">
+<script src="assets/js/prefs.js?v=1.0.6"></script>
+<script type="module" src="assets/js/app.js?v=1.0.6"></script>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -258,7 +258,7 @@
       <div class="frame"><div class="ico">🧬</div><h3>Codificação</h3><p>Cada byte vira 4 caracteres de largura zero (2 bits cada): <code>U+200B U+200C U+200D U+2060</code>. A alteração visível é de 0 pixels.</p></div>
       <div class="frame"><div class="ico">🔗</div><h3>Amarrada ao conteúdo</h3><p>A tag HMAC-SHA256 cobre o <em>hash do texto visível canônico</em> (NFC, LF, sem invisíveis). Mudar uma vírgula ou transplantar a marca para outro texto invalida a verificação.</p></div>
       <div class="frame"><div class="ico">🔑</div><h3>Chaves</h3><p>PBKDF2-HMAC-SHA256 com 600.000 iterações e salt aleatório de 16 bytes. Saem 64 bytes: metade para AES-256-GCM e metade para o HMAC.</p></div>
-      <div class="frame"><div class="ico">👁</div><h3>Raio-X</h3><ul><li>largura zero e BOM</li><li>bidi · Trojan Source (CVE-2021-42574)</li><li>Unicode Tags · ASCII smuggling</li><li>seletores de variação · emoji smuggling</li><li>controles C0/C1, soft hyphen, fillers</li><li>homóglifos cirílico/grego</li></ul></div>
+      <div class="frame"><div class="ico">👁</div><h3>Raio-X</h3><ul><li>largura zero e BOM</li><li>bidi · Trojan Source (CVE-2021-42574)</li><li>Unicode Tags · ASCII smuggling</li><li>seletores de variação · emoji smuggling</li><li>controles C0/C1, soft hyphen, fillers</li><li>homóglifos cirílico/grego</li><li>perda na extração (U+FFFD · nulos de PDF)</li></ul></div>
     </div>
   </section>
 
@@ -285,7 +285,7 @@
       <div><div class="foot-h">Projeto</div><p><a href="https://github.com/gerivanc/TXT.MAG">Repositório</a> · <a href="https://github.com/gerivanc/TXT.MAG/blob/main/SECURITY.md">Segurança</a></p><p><a href="https://github.com/gerivanc/TXT.MAG/blob/main/LICENSE.md">Licença MIT</a> · <a href="https://github.com/gerivanc/TXT.MAG/blob/main/CHANGELOG.md">Changelog</a></p></div>
       <div><div class="foot-h">Spec</div><p>Zero Backend · Zero Cookies · Zero API Keys</p><p>WebCrypto API · Python stdlib</p></div>
     </div>
-    <div class="foot-bot"><span>© 2026 Gerivan Costa dos Santos</span><span>Structure first. Secure code always. · v<span id="ver">1.0.5</span></span></div>
+    <div class="foot-bot"><span>© 2026 Gerivan Costa dos Santos</span><span>Structure first. Secure code always. · v<span id="ver">1.0.6</span></span></div>
   </div>
 </footer>
 

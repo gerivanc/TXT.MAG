@@ -263,6 +263,10 @@ class ScanReport:
     hidden: List[HiddenMessage] = field(default_factory=list)
     homoglyphs: List[Homoglyph] = field(default_factory=list)
     counts: Dict[str, int] = field(default_factory=dict)
+    # Índices de U+FFFD (REPLACEMENT CHARACTER): não é invisível nem malicioso,
+    # mas indica perda de dados numa conversão anterior (ex.: emoji de PDF sem
+    # ToUnicode). Só informa: não altera `clean` nem o código de saída.
+    lossy: List[int] = field(default_factory=list)
 
     @property
     def total(self) -> int:
@@ -317,6 +321,7 @@ def scan(text: str, strict: bool = False) -> ScanReport:
                                         data.decode("utf-8", errors="replace")))
 
     rep.homoglyphs = find_homoglyphs(text)
+    rep.lossy = [i for i, ch in enumerate(text) if ch == "\uFFFD"]
     return rep
 
 

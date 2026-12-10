@@ -10,6 +10,24 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - Publicação no PyPI (`pip install txt-mag`).
 - Transferência air-gapped por QR Code.
 
+## [1.0.6] - 2026-12-09
+
+### Adicionado
+- **Raio-X · aviso de perda na extração (Web e CLI).** O relatório ganhou o campo `lossy` (posições de `U+FFFD`, o caractere de substituição). Ele **não** altera `clean` nem o código de saída da CLI: o `U+FFFD` é visível e não é malicioso, mas indica que algo se perdeu numa conversão anterior.
+  - Caso real: um PDF de teste desenhava os emojis com a fonte DejaVuSans, que não tem esses glifos, e sem tabela ToUnicode. Os extratores devolviam `U+FFFD`, nulos ou nada no lugar dos 10 emojis, e o Raio-X dava ✔ LIMPO sem avisar.
+  - Web: o `�` aparece com contorno laranja na visualização, o selo mostra `✔ LIMPO · ⚠ PERDA` e a lista traz a posição (linha · coluna) do primeiro.
+  - CLI: `✔ arquivo · limpo  ⚠ N × U+FFFD (perda na extração)` e linha de aviso no relatório detalhado; `--json` inclui `"lossy"`.
+- **Aviso de caracteres nulos (`U+0000`)**, típicos de emoji de PDF sem mapeamento (glifo `.notdef`).
+- **Sanear avisa quando sobram `U+FFFD`**: são perda de dados, e o TXT.MAG não os apaga nem tenta adivinhar o original.
+
+### Corrigido
+- **Web · 📂 Abrir aceitava PDF e outros binários.** O arquivo era lido como texto e o Raio-X mostrava milhares de "invisíveis" que eram só bytes comprimidos. Agora a assinatura do arquivo é conferida (PDF, DOCX/XLSX/ODT/ZIP, DOC antigo, PNG, JPEG, GIF, WEBP, GZIP, 7z, RAR), com instrução de como extrair o texto, e a detecção de binário também considera caracteres de controle.
+- **CLI · `scan`, `sanitize`, `embed` e `verify` com PDF/DOCX/imagens**: explicam o que fazer em vez de falhar com "não é UTF-8". Na varredura `-r`, esses arquivos continuam ignorados em silêncio.
+- **CLI · `scan` ignorava texto extraído de PDF** que tivesse alguns bytes nulos. Agora só é tratado como binário quando mais de 1% dos bytes iniciais são nulos.
+
+### Testes
+- Vetores compartilhados regenerados com um caso de `U+FFFD` + nulo + emoji (`lossy` conferido no Python e no JavaScript), mais testes de CLI para PDF e perda na extração.
+
 ## [1.0.5] - 2026-12-09
 
 ### Adicionado
@@ -88,7 +106,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - O `CNAME` estava inválido (tinha uma `/` no final).
 - Saída do terminal com controles escapados (anti terminal-injection).
 
-[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.5...HEAD
+[Não lançado]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.6...HEAD
+[1.0.6]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/gerivanc/TXT.MAG/compare/v1.0.2...v1.0.3

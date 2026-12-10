@@ -151,6 +151,13 @@ class TestVectors(unittest.TestCase):
             self.assertEqual([h.text for h in rep.hidden], c["hidden"])
             self.assertEqual(sanitize(c["text"])[0], c["sanitized"])
             self.assertEqual(sanitize(c["text"], strict=True)[0], c["sanitized_strict"])
+            self.assertEqual(rep.lossy, c["lossy"])
+
+    def test_lossy_does_not_change_clean(self):
+        rep = scan("\uFFFD Seguran\u00e7a \uFFFD Defesa")
+        self.assertTrue(rep.clean)
+        self.assertEqual(rep.lossy, [0, 12])
+        self.assertEqual(sanitize("a\u200b\uFFFDb")[0], "a\uFFFDb")  # não inventa nem apaga dados
 
 
 class TestCli(unittest.TestCase):
@@ -179,6 +186,23 @@ class TestCli(unittest.TestCase):
             self.assertEqual(self.run_cli("scan", clean)[0], 0)                # limpo
             with open(clean, encoding="utf-8") as f:
                 self.assertEqual(f.read(), TEXT)
+
+    def test_binary_and_lossy(self):
+        with tempfile.TemporaryDirectory() as d:
+            pdf, lossy = os.path.join(d, "x.pdf"), os.path.join(d, "l.txt")
+            with open(pdf, "wb") as f:
+                f.write(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n1 0 obj\n")
+            with open(lossy, "w", encoding="utf-8") as f:
+                f.write("\uFFFD Seguran\u00e7a\n")
+            err = io.StringIO()
+            from contextlib import redirect_stderr
+            with redirect_stderr(err):
+                self.assertEqual(self.run_cli("scan", pdf)[0], 0)              # ignorado, com explicação
+                self.assertEqual(self.run_cli("sanitize", "-i", pdf, "-o", lossy + ".o")[0], 2)
+            self.assertIn("PDF", err.getvalue())
+            code, out = self.run_cli("scan", lossy)
+            self.assertEqual(code, 0)                                          # U+FFFD não reprova
+            self.assertIn("U+FFFD", out)
 
 
 if __name__ == "__main__":

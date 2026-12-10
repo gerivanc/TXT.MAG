@@ -30,6 +30,7 @@ SCAN = [
     "a\u00ADb\u200Bc\uFEFFd\u0007e\u3164f\U0001D173g\u2066h\u2069",
     "Αθήνα e Москва são legítimas; mas G\u043E\u043Egle e \u0391pple não.",
     "limpo e simples\n",
+    "\uFFFD Seguran\u00e7a \x00 Defesa TESTE\uFFFDPDF\u2713 \U0001F512 ok",
 ]
 
 
@@ -65,6 +66,7 @@ def main() -> None:
             "sanitized_strict": sanitize(t, strict=True)[0],
             "sanitized_homoglyphs": sanitize(t, homoglyphs=True)[0],
             "canonical": canonical(t),
+            "lossy": rep.lossy,
         })
     path = os.path.join(ROOT, "tests", "vectors.json")
     with open(path, "w", encoding="utf-8", newline="\n") as f:

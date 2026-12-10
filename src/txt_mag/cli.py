@@ -37,9 +37,48 @@ def _utf8_stdio() -> None:
             pass
 
 
+# Assinaturas de formatos que NÃO são texto puro: o texto deles fica comprimido
+# ou em estrutura própria, então o Raio-X veria só bytes do arquivo.
+_BINARY_MAGIC = (
+    (b"%PDF", "PDF"),
+    (b"PK\x03\x04", "ZIP/DOCX/XLSX/ODT"),
+    (b"\xd0\xcf\x11\xe0", "DOC/XLS antigo"),
+    (b"\x89PNG", "imagem PNG"),
+    (b"\xff\xd8\xff", "imagem JPEG"),
+    (b"GIF8", "imagem GIF"),
+    (b"\x1f\x8b", "arquivo GZIP"),
+    (b"7z\xbc\xaf", "arquivo 7z"),
+    (b"Rar!", "arquivo RAR"),
+    (b"wOF2", "fonte WOFF2"),
+    (b"wOFF", "fonte WOFF"),
+    (b"OTTO", "fonte OpenType"),
+)
+
+
+def _binary_kind(raw: bytes) -> Optional[str]:
+    for magic, kind in _BINARY_MAGIC:
+        if raw.startswith(magic):
+            return kind
+    if raw[:12].startswith(b"RIFF") and raw[8:12] == b"WEBP":
+        return "imagem WEBP"
+    return None
+
+
+def _binary_hint(kind: str) -> str:
+    if kind == "PDF":
+        return ("é um PDF: o texto fica comprimido dentro do arquivo. Extraia antes "
+                "(ex.: pdftotext -enc UTF-8 arquivo.pdf saida.txt) e analise o .txt")
+    return "é %s, não texto puro. Exporte/copie o texto para um .txt e analise esse arquivo" % kind
+
+
 def _read(path: str) -> str:
     if path == "-":
         return sys.stdin.read()
+    with open(path, "rb") as fb:
+        head = fb.read(16)
+    kind = _binary_kind(head)
+    if kind:
+        raise MagError("%s %s" % (path, _binary_hint(kind)))
     with open(path, "r", encoding="utf-8", newline="") as f:
         return f.read()
 
@@ -170,12 +209,22 @@ def cmd_scan(args) -> int:
             if path != "-":
                 with open(path, "rb") as fb:
                     raw = fb.read()
-                if b"\x00" in raw[:8192]:
-                    continue  # binário
+                kind = _binary_kind(raw)
+                if kind:
+                    if path in args.paths:  # pedido explicitamente: explica; na varredura -r, ignora
+                        _err("%s %s" % (path, _binary_hint(kind)))
+                    continue
+                head = raw[:8192]
+                if head.count(b"\x00") > max(8, len(head) // 100):
+                    continue  # binário (texto extraído de PDF pode ter alguns nulos: esse é analisado)
                 text = raw.decode("utf-8")
             else:
                 text = sys.stdin.read()
-        except (UnicodeDecodeError, OSError) as exc:
+        except UnicodeDecodeError as exc:
+            if path in args.paths:  # pedido explicitamente: explica; na varredura -r, ignora (binário)
+                _err("%s não é UTF-8 válido (%s)" % (path, exc.reason))
+            continue
+        except OSError as exc:
             _err("%s: %s" % (path, exc))
             continue
         rep = scan(text, strict=args.strict)
@@ -188,10 +237,11 @@ def cmd_scan(args) -> int:
                 "homoglyphs": [h.__dict__ for h in rep.homoglyphs],
                 "txtmag": [m.__dict__ for m in marks],
                 "findings": [f.__dict__ for f in rep.findings][: args.limit],
+                "lossy": len(rep.lossy),
             })
         if rep.clean:
             if not args.json and not args.quiet:
-                print("✔ %s · limpo" % path)
+                print("✔ %s · limpo%s" % (path, _lossy_note(text, rep.lossy, short=True)))
             continue
         any_found = True
         if args.json:
@@ -219,9 +269,28 @@ def cmd_scan(args) -> int:
             print("   🛰  marca TXT.MAG: %s%s" % (m.status, (" · " + _visible(m.message)) if m.message else ""))
         for h in rep.homoglyphs:
             print("   🎭 homóglifo: \"%s\" mistura %s → \"%s\"" % (h.word, "+".join(h.scripts), h.suggestion))
+        if rep.lossy:
+            print("   " + _lossy_note(text, rep.lossy).strip())
+        nul = rep.counts.get("control", 0) and text.count("\x00")
+        if nul:
+            print("   ⚠ %d caractere(s) nulo(s) U+0000: comuns quando um emoji/símbolo do PDF "
+                  "não tinha mapeamento de texto (glifo .notdef)" % nul)
     if args.json:
         print(json.dumps(report_json, ensure_ascii=False, indent=2))
     return EXIT_FOUND if any_found else EXIT_OK
+
+
+def _lossy_note(text: str, lossy: List[int], short: bool = False) -> str:
+    """Aviso de U+FFFD: perda de dados numa conversão anterior (não é invisível)."""
+    if not lossy:
+        return ""
+    if short:
+        return "  ⚠ %d × U+FFFD (perda na extração)" % len(lossy)
+    ln = text.count("\n", 0, lossy[0]) + 1
+    col = lossy[0] - (text.rfind("\n", 0, lossy[0]) + 1) + 1
+    return ("   ⚠ perda na extração: %d × U+FFFD (caractere de substituição), o 1º em L%d col %d. "
+            "O texto já chegou danificado (ex.: emoji de PDF sem mapeamento); "
+            "volte à fonte original" % (len(lossy), ln, col))
 
 
 def _group_runs(findings):
@@ -252,6 +321,10 @@ def cmd_sanitize(args) -> int:
     if not out:
         raise MagError("informe -o/--output ou --in-place")
     _write(out, clean)
+    lost = clean.count("\uFFFD")
+    if lost:
+        print("⚠ %d × U+FFFD permanecem: são perda de dados numa conversão anterior, "
+              "não caracteres invisíveis, e não há como recuperá-los daqui." % lost, file=sys.stderr)
     msg = "🧹 %d caractere(s) invisível(is) removido(s)" % removed
     if args.homoglyphs:
         msg += " · %d homóglifo(s) corrigido(s)" % fixed
@@ -323,7 +396,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         _err("arquivo não encontrado: %s" % exc.filename)
         return EXIT_ERROR
     except UnicodeDecodeError:
-        _err("o arquivo não é UTF-8 válido")
+        _err("o arquivo não é UTF-8 válido (se veio do Windows, converta de Windows-1252 para UTF-8)")
         return EXIT_ERROR
     except KeyboardInterrupt:
         return 130

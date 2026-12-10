@@ -42,6 +42,7 @@ test('Raio-X / saneamento idênticos ao Python', () => {
     assert.equal(r.total, c.total);
     assert.equal(mag.scan(c.text, true).total, c.total_strict);
     assert.deepEqual(r.counts, c.counts);
+    assert.deepEqual(r.lossy, c.lossy);
     assert.deepEqual(r.hidden.map((h) => h.text), c.hidden);
     assert.deepEqual(r.homoglyphs.map((h) => h.word), c.homoglyphs);
     assert.deepEqual(r.homoglyphs.map((h) => h.suggestion), c.homoglyph_fix);

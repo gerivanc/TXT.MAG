@@ -6,27 +6,26 @@
 
 ---
 
-## 📦 Versão atual · `1.0.5` · 09/12/2026
+## 📦 Versão atual · `1.0.6` · 09/12/2026
 
 | | |
 | :--- | :--- |
-| **Web** | [txt-mag.gerivan.me](https://txt-mag.gerivan.me/) · PWA offline · cache `txtmag-v1.0.5` |
+| **Web** | [txt-mag.gerivan.me](https://txt-mag.gerivan.me/) · PWA offline · cache `txtmag-v1.0.6` |
 | **CLI** | `pip install "txt-mag[crypto] @ git+https://github.com/gerivanc/TXT.MAG.git"` |
 | **Python** | 3.10 ou mais novo (CI: 3.10 · 3.12 · 3.13 · 3.14 · 3.15) |
 | **Formato** | `MAG1` (inalterado desde 1.0.0, então marcas antigas continuam válidas) |
-| **Releases** | [github.com/gerivanc/TXT.MAG/releases](https://github.com/gerivanc/TXT.MAG/releases) · tags `v1.0.0`–`v1.0.5` |
+| **Releases** | [github.com/gerivanc/TXT.MAG/releases](https://github.com/gerivanc/TXT.MAG/releases) · tags `v1.0.0`–`v1.0.6` |
 | **CI** | [![CI](https://github.com/gerivanc/TXT.MAG/actions/workflows/ci.yml/badge.svg)](https://github.com/gerivanc/TXT.MAG/actions/workflows/ci.yml) |
 
 ### O que mudou
 
-- 📂 **Abrir arquivo e arrastar-e-soltar** em todas as abas do Laboratório, com leitura 100% local (até 5 MB, BOM preservado, fallback Windows-1252).
-- 📍 **"Onde estão" no Raio-X:** linha e coluna de cada trecho invisível, no mesmo formato da CLI.
-- ⌨️ **`Ctrl`/`⌘` + `Enter`** executa a ação da aba atual.
-- 🧹 **Sanear → "Conferir no Raio-X →"** para comprovar o texto purificado.
+- ⚠️ **Perda na extração:** o Raio-X (Web e CLI) avisa quando o texto tem `U+FFFD` ou nulos de PDF, por exemplo emojis que o PDF não sabia representar. O aviso não reprova o arquivo.
+- 🚫 **PDF, DOCX e imagens são recusados** pelo 📂 Abrir e pela CLI, com instrução de como extrair o texto.
+- 🔧 **CLI:** texto extraído de PDF com alguns nulos deixou de ser ignorado como binário.
 
 ### Compatibilidade
 
-- Nenhuma mudança no formato `MAG1` nem na CLI: só a interface Web mudou.
+- Formato `MAG1` inalterado. O Raio-X ganhou o campo `lossy`, só informativo: `clean` e o código de saída continuam iguais.
 
 ---
 
@@ -34,6 +33,7 @@
 
 | Versão | Data | Destaque |
 | :--- | :--- | :--- |
+| **1.0.6** | 09/12/2026 | Raio-X avisa perda na extração (U+FFFD, nulos de PDF); PDF/DOCX/imagens recusados com instrução |
 | **1.0.5** | 09/12/2026 | Web: abrir/arrastar arquivo, linha·coluna no Raio-X e atalho Ctrl+Enter |
 | **1.0.4** | 08/12/2026 | CI com Python 3.10–3.15 (Ubuntu 26.04) e ações do GitHub na v7 |
 | **1.0.3** | 08/12/2026 | Celular rodava `app.js` antigo do cache; Service Worker em rede primeiro |

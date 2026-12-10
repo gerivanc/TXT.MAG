@@ -3,7 +3,7 @@
    Regra de ouro: NENHUM dado do usuário vai para innerHTML. Só textContent
    e createElement. CSP proíbe script inline; nada sai do navegador.
    ========================================================================== */
-import * as mag from './mag-core.js?v=1.0.5';
+import * as mag from './mag-core.js?v=1.0.6';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -116,6 +116,14 @@ function renderXray(box, text, { on = true, strict = false } = {}) {
       i += len;
       continue;
     }
+    if (chars[i] === '\uFFFD') {
+      flush();
+      const x = el('span', 'lost', '\uFFFD');
+      x.title = 'U+FFFD · caractere de substituição: algo se perdeu numa conversão anterior (ex.: emoji de PDF sem mapeamento)';
+      frag.append(x);
+      i++;
+      continue;
+    }
     buf += chars[i];
     i++;
   }
@@ -175,6 +183,11 @@ function stat(value, label, alert = false) {
 }
 /** Agrupa achados consecutivos da mesma categoria e devolve linha/coluna (1-based, em code points), como a CLI. */
 const MAX_LOC = 12;
+function posOf(chars, idx) {
+  let line = 1, col = 1;
+  for (let i = 0; i < idx; i++) { if (chars[i] === '\n') { line++; col = 1; } else col++; }
+  return { line, col };
+}
 function locate(rep) {
   const runs = [];
   let line = 1, col = 1, fi = 0;
@@ -198,7 +211,7 @@ async function runScan() {
   stats.textContent = '';
   stats.append(stat(rep.chars.length, 'caracteres'), stat(rep.total, 'invisíveis', rep.total > 0),
     stat(rep.hidden.length, 'msgs ocultas', rep.hidden.length > 0), stat(rep.homoglyphs.length, 'homóglifos', rep.homoglyphs.length > 0));
-  $('scanBadge').textContent = !text ? 'AGUARDANDO' : rep.clean ? '✔ LIMPO' : '⚠ SUSPEITO';
+  $('scanBadge').textContent = !text ? 'AGUARDANDO' : rep.clean ? (rep.lossy.length ? '✔ LIMPO · ⚠ PERDA' : '✔ LIMPO') : '⚠ SUSPEITO';
 
   const out = $('scanOut');
   out.textContent = '';
@@ -217,6 +230,12 @@ async function runScan() {
   for (const h of rep.homoglyphs) {
     out.append(li('warn', `Homóglifo · ${h.scripts.join(' + ')}`, quoted(`"${h.word}" parece latino, mas não é. Forma segura: `, h.suggestion)));
   }
+  if (rep.lossy.length) {
+    const p = posOf(rep.chars, rep.lossy[0]);
+    out.append(li('warn', `Perda na extração · ${rep.lossy.length} × U+FFFD`, `O caractere \uFFFD (o 1º em L${p.line} · col ${p.col}) aparece quando algo não pôde ser convertido, por exemplo um emoji de PDF sem mapeamento de texto. Não é invisível nem malicioso, mas o original se perdeu antes de chegar aqui. Volte à fonte original.`));
+  }
+  const nul = rep.findings.filter((f) => f.codepoint === 0).length;
+  if (nul) out.append(li('warn', `Caracteres nulos · ${nul} × U+0000`, 'Comuns quando um emoji ou símbolo do PDF não tinha mapeamento de texto (glifo .notdef): o leitor não sabia qual caractere era.'));
   const where = locate(rep);
   if (where.length) {
     const more = where.length > MAX_LOC ? ` · +${where.length - MAX_LOC} trecho(s)` : '';
@@ -327,6 +346,8 @@ $('clnBtn').addEventListener('click', () => {
   const res = mag.sanitize($('clnIn').value, { strict: $('clnStrict').checked, homoglyphs: $('clnHg').checked });
   $('clnOut').value = res.text;
   info.append(li(res.removed || res.fixed ? 'ok' : '', 'Purificado', `${res.removed} caractere(s) invisível(is) removido(s) · ${res.fixed} homóglifo(s) corrigido(s).`));
+  const lost = (res.text.match(/\uFFFD/g) || []).length;
+  if (lost) info.append(li('warn', `${lost} × U+FFFD permanecem`, 'São perda de dados numa conversão anterior, não caracteres invisíveis. O TXT.MAG não os apaga nem inventa o que havia ali: volte à fonte original.'));
 });
 
 /* ------------------------------------------------------- copiar / baixar */
@@ -398,16 +419,28 @@ if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
 // Leitura 100% local (File API). O BOM é preservado de propósito: ele é um
 // achado do Raio-X. UTF-8 inválido cai para Windows-1252 (arquivos antigos do Windows).
 const MAX_FILE = 5 * 1024 * 1024;
+// Formatos cujo texto fica comprimido/estruturado: o Raio-X veria só bytes do arquivo.
+const MAGIC = [[[0x25, 0x50, 0x44, 0x46], 'PDF'], [[0x50, 0x4B, 0x03, 0x04], 'um DOCX/XLSX/ODT/ZIP'], [[0xD0, 0xCF, 0x11, 0xE0], 'um DOC/XLS antigo'],
+  [[0x89, 0x50, 0x4E, 0x47], 'uma imagem PNG'], [[0xFF, 0xD8, 0xFF], 'uma imagem JPEG'], [[0x47, 0x49, 0x46, 0x38], 'uma imagem GIF'],
+  [[0x1F, 0x8B], 'um arquivo GZIP'], [[0x37, 0x7A, 0xBC, 0xAF], 'um arquivo 7z'], [[0x52, 0x61, 0x72, 0x21], 'um arquivo RAR']];
+function binaryKind(b) {
+  for (const [m, k] of MAGIC) if (m.every((x, i) => b[i] === x)) return k;
+  if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45) return 'uma imagem WEBP';
+  return null;
+}
 async function loadFile(file, ta) {
   if (!file) return;
   if (file.size > MAX_FILE) { toast(`Arquivo grande demais (${(file.size / 1048576).toFixed(1)} MB). Limite: 5 MB. Use a CLI.`); return; }
   const buf = await file.arrayBuffer();
+  const kind = binaryKind(new Uint8Array(buf, 0, Math.min(16, buf.byteLength)));
+  if (kind) { toast(kind === 'PDF' ? 'Isto é um PDF: o texto fica comprimido dentro dele. Abra num leitor, copie o texto (Ctrl+A, Ctrl+C) e cole aqui.' : `Isto é ${kind}, não texto puro. Copie ou exporte o texto e cole aqui.`); return; }
   let text, legacy = false;
   try { text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buf); } catch {
     text = new TextDecoder('windows-1252').decode(buf); legacy = true;
   }
   const nul = (text.match(/\u0000/g) || []).length;
-  if (nul > 8 && nul > text.length / 100) { toast('Isso parece um arquivo binário, não texto. Nada foi carregado.'); return; }
+  const ctl = (text.match(/[\u0001-\u0008\u000E-\u001A\u001C-\u001F]/g) || []).length;
+  if ((nul > 8 && nul > text.length / 100) || (ctl > 16 && ctl > text.length / 50)) { toast('Isso parece um arquivo binário, não texto. Nada foi carregado.'); return; }
   ta.value = text;
   ta.dispatchEvent(new Event('input'));
   ta.focus();

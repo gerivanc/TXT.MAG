@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-3ee6ff.svg)](LICENSE.md)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-000000.svg?logo=python)](https://www.python.org/)
 [![Web](https://img.shields.io/badge/Web-PWA%20%7C%20Vanilla%20JS-ff2bd6.svg)](https://txt-mag.gerivan.me/)
-[![Changelog](https://img.shields.io/badge/Changelog-1.0.5-a35bff.svg)](CHANGELOG.md)
+[![Changelog](https://img.shields.io/badge/Changelog-1.0.6-a35bff.svg)](CHANGELOG.md)
 
 > **Estrutura primeiro. Código seguro sempre.**
 > *Um satélite em órbita de [@gerivanc](https://github.com/gerivanc) · ecossistema [STRUCTURA](https://structura01.github.io/structura/)*
@@ -48,7 +48,7 @@ A ideia une **Gestão Documental** (procedência e autenticidade de documentos) 
 
 | Módulo | O que resolve |
 | :--- | :--- |
-| 👁 **Raio-X** (`scan`) | Lista e **decodifica** o invisível: largura zero, BOM, controles **bidi** (Trojan Source · CVE-2021-42574), **Unicode Tags** (ASCII smuggling / prompt injection oculto), **seletores de variação** (emoji smuggling), controles C0/C1, soft hyphen, fillers Hangul e **homóglifos** (palavras que misturam latino com cirílico/grego). |
+| 👁 **Raio-X** (`scan`) | Lista e **decodifica** o invisível: largura zero, BOM, controles **bidi** (Trojan Source · CVE-2021-42574), **Unicode Tags** (ASCII smuggling / prompt injection oculto), **seletores de variação** (emoji smuggling), controles C0/C1, soft hyphen, fillers Hangul e **homóglifos** (palavras que misturam latino com cirílico/grego). Também avisa de **perda na extração** (`U+FFFD` e nulos de PDF), sem reprovar o arquivo, e recusa PDF/DOCX/imagens com instrução de como extrair o texto. |
 | ✒ **Assinar** (`embed`) | Insere uma marca **MAG1** em caracteres de largura zero: **HMAC-SHA256 amarrado ao hash do texto visível**, com mensagem opcionalmente cifrada em **AES-256-GCM**. |
 | 🛰 **Verificar** (`verify`) | Localiza e valida marcas. Se alguém mudar uma vírgula ou transplantar a marca para outro texto, a verificação falha. |
 | 🧹 **Sanear** (`sanitize`) | Remove tudo o que é invisível e perigoso (preservando emojis legítimos como 👨‍👩‍👧) e, se você pedir, corrige homóglifos. |
@@ -125,7 +125,7 @@ repos:
 
 [**txt-mag.gerivan.me**](https://txt-mag.gerivan.me/) tem quatro abas (**Raio-X · Assinar · Verificar · Sanear**), e o *Modo Raio-X* acende cada invisível em neon:
 
-- 🟦 **ciano**: largura zero · 🟩 **verde**: marca TXT.MAG · 🟪 **magenta**: tags e seletores (mensagem oculta) · 🟥 **vermelho**: bidi · 🟨 **amarelo**: controle e outros · contorno tracejado: homóglifo.
+- 🟦 **ciano**: largura zero · 🟩 **verde**: marca TXT.MAG · 🟪 **magenta**: tags e seletores (mensagem oculta) · 🟥 **vermelho**: bidi · 🟨 **amarelo**: controle e outros · contorno tracejado: homóglifo · `�` com contorno laranja: perda na extração (U+FFFD).
 - Instalável como app (PWA) e funciona **offline** depois da primeira visita.
 - **CSP estrita** (`default-src 'none'`, sem script ou estilo inline), sem terceiros e sem cookies. Todo conteúdo do usuário é renderizado com `textContent`.
 

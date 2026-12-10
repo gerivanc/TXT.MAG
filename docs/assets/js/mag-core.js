@@ -213,8 +213,11 @@ export function scan(text, strict = false) {
 
   const homoglyphs = findHomoglyphs(text);
   const trojanSource = findings.some((f) => [0x202A, 0x202B, 0x202D, 0x202E, 0x2066, 0x2067, 0x2068].includes(f.codepoint));
+  // U+FFFD: perda de dados numa conversão anterior. Só informa (não altera `clean`).
+  const lossy = [];
+  cps.forEach((cp, i) => { if (cp === 0xFFFD) lossy.push(i); });
   return {
-    findings, counts, hidden, homoglyphs, trojanSource, chars,
+    findings, counts, hidden, homoglyphs, trojanSource, chars, lossy,
     total: findings.length, clean: findings.length === 0 && homoglyphs.length === 0,
   };
 }

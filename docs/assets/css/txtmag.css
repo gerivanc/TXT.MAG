@@ -180,6 +180,8 @@ textarea { min-height: 190px; resize: vertical; }
 textarea:focus, input:focus, select:focus { border-color: var(--c); box-shadow: var(--glow); outline: none; }
 textarea[readonly] { border-style: dashed; }
 textarea.drop { border-color: var(--c); border-style: dashed; box-shadow: var(--glow); background: rgba(62, 230, 255, .06); }
+/* U+FFFD: perda de dados (não é invisível) */
+.xray .lost { color: var(--warn); outline: 1px dashed var(--warn); outline-offset: 1px; cursor: help; }
 kbd { font: .8em var(--f-mono); padding: .05em .4em; border: 1px solid var(--line-soft); background: var(--panel2); }
 .out li { white-space: pre-line; }
 .stack > * + * { margin-top: 1rem; }
