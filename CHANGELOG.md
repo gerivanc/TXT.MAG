@@ -25,6 +25,9 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - **CLI · `scan`, `sanitize`, `embed` e `verify` com PDF/DOCX/imagens**: explicam o que fazer em vez de falhar com "não é UTF-8". Na varredura `-r`, esses arquivos continuam ignorados em silêncio.
 - **CLI · `scan` ignorava texto extraído de PDF** que tivesse alguns bytes nulos. Agora só é tratado como binário quando mais de 1% dos bytes iniciais são nulos.
 
+### Documentação
+- README: nova seção **📄 Como verificar um documento (PDF, Word, página web, e-mail)**: selecionar tudo (`Ctrl+A`), copiar e colar no Raio-X, cuidados com leitores que descartam invisíveis, extração com `pdftotext` e o significado do aviso `⚠ PERDA`.
+
 ### Testes
 - Vetores compartilhados regenerados com um caso de `U+FFFD` + nulo + emoji (`lossy` conferido no Python e no JavaScript), mais testes de CLI para PDF e perda na extração.
 

@@ -129,6 +129,30 @@ repos:
 - Instalável como app (PWA) e funciona **offline** depois da primeira visita.
 - **CSP estrita** (`default-src 'none'`, sem script ou estilo inline), sem terceiros e sem cookies. Todo conteúdo do usuário é renderizado com `textContent`.
 
+### 📄 Como verificar um documento (PDF, Word, página web, e-mail)
+
+O Raio-X analisa **texto**. Um PDF ou um `.docx` guarda o texto **comprimido** dentro do arquivo, junto com fontes e imagens. Por isso o botão **📂 Abrir** recusa esses formatos: lido direto, o arquivo mostraria milhares de "invisíveis" que são só bytes da compressão. O caminho certo é copiar o texto do documento:
+
+1. **Abra o documento** no programa de sempre: leitor de PDF (Edge, Chrome, Acrobat), Word, LibreOffice, o navegador ou o cliente de e-mail.
+2. **Clique dentro do texto** e **selecione tudo** com `Ctrl` + `A` (`⌘` + `A` no Mac). Num PDF com várias páginas, o atalho seleciona o documento inteiro.
+3. **Copie** com `Ctrl` + `C` (`⌘` + `C`).
+4. Em [txt-mag.gerivan.me](https://txt-mag.gerivan.me/), na aba **👁 Raio-X**, clique no campo **Texto suspeito** e **cole** com `Ctrl` + `V` ou com o botão **📋 Colar**. Os caracteres invisíveis vêm junto na área de transferência.
+5. O Raio-X roda sozinho (ou clique em **Analisar** / `Ctrl` + `Enter`) e mostra cada invisível em neon, com **linha e coluna** em **Onde estão**.
+
+Para ver **exatamente** o que o documento contém:
+
+- **Deixe o "modo estrito" desmarcado** na primeira análise. Ele também aponta o ZWJ e os seletores de variação que fazem parte de emojis legítimos (👨‍👩‍👧, ❤️), o que é útil só para uma auditoria completa.
+- **Copiar e colar depende do leitor.** Alguns leitores de PDF descartam caracteres de largura zero ao copiar, ou trocam símbolos que a fonte do PDF não sabia representar por `�` (U+FFFD). Se o resultado der 0 invisíveis num documento suspeito, repita com outro leitor ou extraia pela linha de comando:
+  ```bash
+  pdftotext -enc UTF-8 documento.pdf documento.txt   # Poppler: preserva U+200B
+  txt-mag scan documento.txt
+  ```
+  O `.txt` gerado pode ser aberto no site pelo **📂 Abrir** ou arrastado para o campo.
+- **`⚠ PERDA` no selo** (ou `U+FFFD` na CLI) significa que algo se perdeu **antes** de o texto chegar ao TXT.MAG, por exemplo emojis que o PDF desenhou sem mapeamento de texto. Não é invisível nem malicioso, e o TXT.MAG não tenta adivinhar o original: volte à fonte.
+- Para guardar a prova, use **Baixar .txt** na aba **🧹 Sanear** depois de purificar. O arquivo sai em UTF-8, idêntico ao resultado na tela.
+
+> Nada do que você cola sai do navegador: a análise roda 100% no dispositivo, inclusive offline.
+
 ## 📁 Estrutura do repositório
 
 ```
