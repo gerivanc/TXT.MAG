@@ -5,6 +5,9 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 
 ## [Não lançado]
 
+### Corrigido
+- Rodapé do site: a frase de efeito estava colada nas colunas (a regra `.foot p` anulava a margem). Agora fica centralizada, com respiro e uma linha divisória, como no DNAPass.
+
 ### Alterado
 - Frase de efeito do rodapé (site, README e RELEASE) atualizada para a nova frase da órbita STRUCTURA: “Informação sem estrutura é apenas ruído. Nós damos órbita à informação.”
 
