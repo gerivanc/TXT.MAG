@@ -280,7 +280,9 @@ kbd { font: .8em var(--f-mono); padding: .05em .4em; border: 1px solid var(--lin
 
 /* ---------------------------------------------------------------- footer */
 .foot { margin-top: 3rem; padding: 2.5rem 0 2rem; border-top: 1px solid var(--line-soft); color: var(--dim); font-size: .9rem; }
-.foot-quote { font: 700 1rem var(--f-disp); color: var(--c2); letter-spacing: .03em; margin: 0 0 1.5rem; text-wrap: balance; }
+/* .foot .foot-quote (not .foot-quote): '.foot p' below is more specific and was zeroing the spacing */
+.foot .foot-quote { font: 700 clamp(1.05rem, 2.4vw, 1.4rem)/1.55 var(--f-disp); color: var(--c2); letter-spacing: .03em; text-align: center; text-wrap: balance;
+  max-width: 900px; margin: 1rem auto 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line-soft); }
 .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
 .foot-h { font: 700 .7rem var(--f-disp); letter-spacing: .18em; text-transform: uppercase; color: var(--c); margin-bottom: .5rem; }
 .foot p { margin: .25rem 0; }
