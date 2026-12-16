@@ -5,6 +5,9 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 
 ## [Não lançado]
 
+### Alterado
+- Frase de efeito do rodapé (site, README e RELEASE) atualizada para a nova frase da órbita STRUCTURA: “Informação sem estrutura é apenas ruído. Nós damos órbita à informação.”
+
 ### Planejado
 - Assinatura **Ed25519** (chave pública verificável por qualquer pessoa), com formato `MAG2`.
 - Publicação no PyPI (`pip install txt-mag`).
