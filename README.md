@@ -219,7 +219,7 @@ txt-mag scan -r --quiet src docs tests   # dogfood
 
 <div align="center">
 
-“Estrutura é o que fica quando o hype vai embora.”
+“Informação sem estrutura é apenas ruído.<br>Nós damos órbita à informação.”
 
 🛰️ **STRUCTURA** · satélite de [@gerivanc](https://github.com/gerivanc) · 2026 · [MIT](LICENSE.md)
 
