@@ -286,6 +286,15 @@ kbd { font: .8em var(--f-mono); padding: .05em .4em; border: 1px solid var(--lin
 .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
 .foot-h { font: 700 .7rem var(--f-disp); letter-spacing: .18em; text-transform: uppercase; color: var(--c); margin-bottom: .5rem; }
 .foot p { margin: .25rem 0; }
+.foot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.foot-list a { text-decoration: none; } .foot-list a:hover, .foot-list a:focus-visible { text-decoration: underline; }
+.foot-h2 { margin-top: 1.6rem; }
+.foot-eco { line-height: 1.7; }
+.foot-eco a, .foot-orbit a { text-decoration: underline; text-underline-offset: 3px; }
+.foot .foot-orbit { margin: 2rem auto 0; max-width: 860px; text-align: center; color: var(--text); font-size: 1.05rem; line-height: 1.7; text-wrap: balance; }
+.foot-orbit a { font-weight: 700; }
+.foot .foot-copy, .foot .foot-tag { margin-top: .7rem; text-align: center; }
+.foot .foot-tag { font: .72rem var(--f-mono); }
 .foot-bot { margin-top: 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font: .72rem var(--f-mono); }
 
 @media print { .topbar, .tabs, .foot, .btn, .demo { display: none !important; } body { background: #fff; color: #000; } }
